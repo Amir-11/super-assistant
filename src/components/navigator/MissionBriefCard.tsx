@@ -30,7 +30,7 @@ export function MissionBriefCard({ lang, prefill, done, conversationId, getTrans
 
   if (done) {
     return (
-      <div role="status" className="rounded-lg border border-accent/50 px-3 py-2.5 font-mono text-[11px] font-semibold tracking-wider text-accent">
+      <div role="status" className="rounded-2xl border border-accent/50 bg-accent/10 px-4 py-3 font-mono text-[11px] font-semibold tracking-wider text-accent">
         {s.done}
       </div>
     );
@@ -45,12 +45,12 @@ export function MissionBriefCard({ lang, prefill, done, conversationId, getTrans
     });
   };
   const toggle = (m: Module) => setModules((cur) => (cur.includes(m) ? cur.filter((x) => x !== m) : [...cur, m]));
-  const field = "border-border-strong bg-background/60 text-sm";
+  const field = "rounded-xl border-border bg-background/60 text-sm";
   const label = "font-mono text-[10px] uppercase tracking-widest text-muted-foreground";
 
   return (
-    <form onSubmit={onSubmit} aria-label={s.formTitle} className="flex w-full flex-col gap-3 rounded-2xl border border-border-strong bg-card/60 p-4">
-      <p className="font-mono text-[11px] font-semibold tracking-widest text-accent">▸ {s.formTitle}</p>
+    <form onSubmit={onSubmit} aria-label={s.formTitle} className="relative flex w-full flex-col gap-3.5 overflow-hidden rounded-3xl border border-border-strong bg-background/60 p-5 backdrop-blur-xl">
+      <p className="font-display text-sm font-black uppercase tracking-tight text-foreground">{s.formTitle}</p>
       <label className="flex flex-col gap-1">
         <span className={label}>{s.name}</span>
         <Input className={field} value={name} maxLength={100} onChange={(e) => setName(e.target.value)} required />
@@ -70,8 +70,8 @@ export function MissionBriefCard({ lang, prefill, done, conversationId, getTrans
                 type="button"
                 aria-pressed={on}
                 onClick={() => toggle(m)}
-                className={`rounded-md border px-2 py-1 font-mono text-[10px] tracking-wider transition-colors ${
-                  on ? "border-foreground bg-foreground text-background" : "border-border-strong text-muted-foreground hover:text-foreground"
+                className={`rounded-full border px-3 py-1 font-mono text-[10px] tracking-widest transition-colors ${
+                  on ? "border-accent bg-accent text-accent-foreground" : "border-border-strong text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {m}
@@ -85,7 +85,7 @@ export function MissionBriefCard({ lang, prefill, done, conversationId, getTrans
         <Textarea className={`${field} min-h-20`} value={brief} maxLength={2000} onChange={(e) => setBrief(e.target.value)} required />
       </label>
       {mutation.isError && <p role="alert" className="text-xs text-destructive">{s.formError}</p>}
-      <Button type="submit" disabled={!valid || mutation.isPending} className="rounded-full bg-foreground font-mono text-xs font-bold uppercase tracking-widest text-background hover:bg-foreground/90">
+      <Button type="submit" disabled={!valid || mutation.isPending} className="h-11 rounded-2xl bg-brand font-display text-xs font-bold uppercase tracking-wider text-primary-foreground hover:opacity-90">
         {mutation.isPending ? s.transmitting : s.transmit}
       </Button>
     </form>

@@ -19,49 +19,63 @@ export const Route = createFileRoute("/")({
 });
 
 const MODULES = [
-  { id: "MOD-01", name: "Apps", stat: "Build speed", value: 92 },
-  { id: "MOD-02", name: "Websites", stat: "Wow factor", value: 98 },
-  { id: "MOD-03", name: "Graphic Design", stat: "Style", value: 95 },
-  { id: "MOD-04", name: "Digital Marketing", stat: "Reach", value: 90 },
+  { id: "MOD-01", no: "01", name: "Apps", stat: "Build speed", value: 92 },
+  { id: "MOD-02", no: "02", name: "Websites", stat: "Wow factor", value: 98 },
+  { id: "MOD-03", no: "03", name: "Graphic Design", stat: "Style", value: 95 },
+  { id: "MOD-04", no: "04", name: "Digital Marketing", stat: "Reach", value: 90 },
 ];
+
+const SEGMENTS = Array.from({ length: 20 }, (_, i) => i);
 
 function Index() {
   return (
     <main className="relative min-h-screen overflow-hidden bg-background text-foreground">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_70%_10%,color-mix(in_oklab,var(--primary)_35%,transparent),transparent)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_45%_at_50%_30%,color-mix(in_oklab,var(--primary)_32%,transparent),transparent)]"
       />
-      <div className="relative mx-auto flex min-h-screen max-w-5xl flex-col px-5 pb-32 pt-8 sm:px-8">
-        <header className="flex items-center justify-between rounded-2xl border border-border bg-background/40 px-4 py-3 backdrop-blur-xl">
-          <span className="font-display text-base font-extrabold tracking-tight">
+      <div aria-hidden className="nav-floor pointer-events-none absolute inset-x-[-30%] top-[26rem] h-[26rem]" />
+      <div className="relative mx-auto flex min-h-screen max-w-7xl flex-col px-4 pb-32 pt-4 sm:px-8">
+        <header className="flex items-center justify-between gap-4 rounded-2xl border border-border bg-background/40 px-5 py-4 backdrop-blur-xl">
+          <span className="font-display text-base font-black tracking-tight">
             UPGRADR<span className="text-accent">RR</span>
           </span>
-          <span className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">LVL 00 // Spawn</span>
+          <span className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">LVL 00 / 04</span>
         </header>
 
-        <section className="mt-20 sm:mt-28">
-          <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-accent">Independent digital agency</p>
-          <h1 className="mt-5 max-w-3xl font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] sm:text-6xl">
-            Level up your <span className="text-accent">digital world</span>
+        <section className="mt-16 flex flex-col items-center text-center sm:mt-24">
+          <p className="rounded-full border border-border-strong bg-background/40 px-4 py-1.5 font-mono text-[11px] uppercase tracking-widest text-accent backdrop-blur">
+            ● Independent digital agency
+          </p>
+          <h1 className="mt-8 font-display text-5xl font-black uppercase leading-[0.88] tracking-tighter sm:text-8xl">
+            Level up
+            <br />
+            your <span className="bg-brand bg-clip-text text-transparent">digital</span>
+            <br />
+            <span className="text-outline">world</span>
           </h1>
-          <p className="mt-6 max-w-xl text-base text-muted-foreground sm:text-lg">
+          <p className="mt-8 max-w-xl text-base text-muted-foreground sm:text-lg">
             Four specialists creating ambitious apps, websites, brand identities and digital campaigns. Open comms in the
             corner to talk to our AI Navigator — in English, French or Arabic.
           </p>
         </section>
 
-        <section aria-label="Modules" className="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <section aria-label="Modules" className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {MODULES.map((m) => (
-            <article key={m.id} className="rounded-2xl border border-border bg-card/60 p-4 backdrop-blur-sm">
-              <p className="font-mono text-[10px] tracking-widest text-muted-foreground">{m.id}</p>
-              <h2 className="mt-2 font-display text-sm font-bold">{m.name}</h2>
-              <div className="mt-4 flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+            <article key={m.id} className="relative overflow-hidden rounded-[2rem] border border-border bg-card p-6 backdrop-blur-xl transition-colors hover:border-border-strong">
+              <span aria-hidden className="text-outline absolute right-5 top-3 font-display text-6xl font-black leading-none">
+                {m.no}
+              </span>
+              <p className="font-mono text-[11px] tracking-widest text-accent">{m.id}</p>
+              <h2 className="mt-12 font-display text-lg font-black uppercase leading-none">{m.name}</h2>
+              <div className="mt-6 flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
                 <span>{m.stat}</span>
-                <span className="text-accent">{m.value}/100</span>
+                <span>{m.value}/100</span>
               </div>
-              <div className="mt-1.5 h-1 rounded-full bg-muted">
-                <div className="h-full rounded-full bg-accent" style={{ width: `${m.value}%` }} />
+              <div aria-hidden className="mt-2 flex gap-[3px]">
+                {SEGMENTS.map((i) => (
+                  <span key={i} className={`h-1.5 flex-1 rounded-[2px] ${i < Math.round(m.value / 5) ? "bg-accent" : "bg-foreground/10"}`} />
+                ))}
               </div>
             </article>
           ))}

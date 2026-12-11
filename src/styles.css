@@ -30,11 +30,12 @@
  */
 
 @theme inline {
-  --font-sans: "Geist", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Sora", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono", "IBM Plex Sans Arabic", ui-monospace, monospace;
+  --font-sans: "Space Grotesk", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Unbounded", "Space Grotesk", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "IBM Plex Sans Arabic", ui-monospace, monospace;
   --color-border-strong: var(--border-strong);
-  --shadow-glow: 0 0 24px -6px var(--accent);
+  --color-indigo: var(--indigo);
+  --shadow-glow: 0 20px 60px -20px color-mix(in oklab, var(--primary) 55%, transparent);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -78,42 +79,44 @@
 }
 
 :root {
-  /* UPGRADRRR: one dark, game-HUD palette (#0B0B14 base, #A3FF12 lime, #7C3AED purple). */
+  /* UPGRADRRR: the live site's dark palette (deep violet base, pale lime accent, purple-to-indigo brand). */
   color-scheme: dark;
-  --radius: 0.75rem;
-  --background: oklch(0.155 0.022 285);
-  --foreground: oklch(0.96 0.01 285);
-  --card: oklch(0.2 0.03 288);
-  --card-foreground: oklch(0.96 0.01 285);
-  --popover: oklch(0.2 0.03 288);
-  --popover-foreground: oklch(0.96 0.01 285);
-  --primary: oklch(0.54 0.25 293);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.26 0.04 288);
-  --secondary-foreground: oklch(0.96 0.01 285);
-  --muted: oklch(0.24 0.03 288);
-  --muted-foreground: oklch(0.72 0.03 288);
-  --accent: oklch(0.91 0.24 128);
-  --accent-foreground: oklch(0.155 0.022 285);
+  --radius: 1rem;
+  --background: oklch(0.14 0.03 290);
+  --foreground: oklch(0.96 0.015 295);
+  --card: oklch(0.2 0.045 290 / 55%);
+  --card-foreground: oklch(0.96 0.015 295);
+  --popover: oklch(0.2 0.045 290);
+  --popover-foreground: oklch(0.96 0.015 295);
+  --primary: oklch(0.52 0.24 293);
+  --primary-foreground: oklch(0.98 0.007 295);
+  --indigo: oklch(0.46 0.22 277);
+  --secondary: oklch(0.26 0.06 290);
+  --secondary-foreground: oklch(0.94 0.03 295);
+  --muted: oklch(0.22 0.045 290);
+  --muted-foreground: oklch(0.83 0.05 295 / 70%);
+  --accent: oklch(0.95 0.09 125);
+  --accent-foreground: oklch(0.3 0.08 130);
   --destructive: oklch(0.7 0.19 22);
   --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(1 0 0 / 10%);
-  --border-strong: oklch(1 0 0 / 22%);
-  --input: oklch(1 0 0 / 16%);
-  --ring: oklch(0.91 0.24 128);
-  --chart-1: oklch(0.91 0.24 128);
-  --chart-2: oklch(0.54 0.25 293);
+  --border: oklch(0.83 0.05 295 / 14%);
+  --border-strong: oklch(0.83 0.05 295 / 35%);
+  --input: oklch(0.83 0.05 295 / 14%);
+  --ring: oklch(0.95 0.09 125);
+  --gradient-brand: linear-gradient(120deg, var(--primary), var(--indigo));
+  --chart-1: oklch(0.95 0.09 125);
+  --chart-2: oklch(0.52 0.24 293);
   --chart-3: oklch(0.769 0.188 70.08);
   --chart-4: oklch(0.627 0.265 303.9);
   --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.2 0.03 288);
-  --sidebar-foreground: oklch(0.96 0.01 285);
-  --sidebar-primary: oklch(0.54 0.25 293);
-  --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.26 0.04 288);
-  --sidebar-accent-foreground: oklch(0.96 0.01 285);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.91 0.24 128);
+  --sidebar: oklch(0.2 0.045 290);
+  --sidebar-foreground: oklch(0.96 0.015 295);
+  --sidebar-primary: oklch(0.52 0.24 293);
+  --sidebar-primary-foreground: oklch(0.98 0.007 295);
+  --sidebar-accent: oklch(0.26 0.06 290);
+  --sidebar-accent-foreground: oklch(0.94 0.03 295);
+  --sidebar-border: oklch(0.83 0.05 295 / 14%);
+  --sidebar-ring: oklch(0.95 0.09 125);
 }
 
 @layer base {
@@ -130,14 +133,55 @@
   }
 }
 
-/* Glassy terminal panel used by the Navigator launcher, drawer and cards. */
-@utility hud-panel {
-  border: 1px solid var(--border-strong);
-  background-color: color-mix(in oklab, var(--background) 82%, transparent);
-  backdrop-filter: blur(18px);
-  box-shadow:
-    0 0 0 1px color-mix(in oklab, var(--primary) 35%, transparent),
-    0 24px 60px -20px color-mix(in oklab, var(--primary) 55%, transparent);
+/* Purple-to-indigo brand fill, as on the site's main call-to-action. */
+@utility bg-brand {
+  background-image: var(--gradient-brand);
+}
+
+/* Hollow display lettering, as on the site's oversized numerals. */
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--border-strong);
+}
+
+/* Perspective grid floor that fades out toward the top. */
+@utility nav-floor {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--primary) 45%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--primary) 45%, transparent) 1px, transparent 1px);
+  background-size: 44px 44px;
+  transform: perspective(520px) rotateX(62deg);
+  transform-origin: bottom;
+  mask-image: linear-gradient(to top, black, transparent 85%);
+}
+
+/* Tilted orbit rings around the avatar. */
+@utility nav-orbit {
+  animation: nav-orbit 26s linear infinite;
+}
+
+@utility nav-orbit-rev {
+  animation: nav-orbit-rev 34s linear infinite;
+}
+
+@keyframes nav-orbit {
+  from { transform: rotate(-18deg) scaleY(0.34); }
+  to { transform: rotate(342deg) scaleY(0.34); }
+}
+
+@keyframes nav-orbit-rev {
+  from { transform: rotate(24deg) scaleY(0.5); }
+  to { transform: rotate(-336deg) scaleY(0.5); }
+}
+
+/* One lit segment of the voice meter. */
+@utility nav-seg {
+  animation: nav-seg 0.9s ease-in-out infinite;
+}
+
+@keyframes nav-seg {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
 }
 
 /* Popup pop-in. */
@@ -208,5 +252,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nav-popup, .nav-ring, .nav-wave, .nav-breathe, .nav-float, .nav-talk, .nav-ripple { animation: none; }
+  .nav-popup, .nav-orbit, .nav-orbit-rev, .nav-seg, .nav-ring, .nav-wave, .nav-breathe, .nav-float, .nav-talk, .nav-ripple { animation: none; }
 }
