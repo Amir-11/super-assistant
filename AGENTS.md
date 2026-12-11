@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- The Navigator chatbot lives in `src/components/navigator/` and is mounted once in `__root.tsx`; its shared constants, copy and zod schemas live in `src/lib/navigator/config.ts`. Why: one source for languages, chips and validation on client and server.
+- AI replies stream from the server route `src/routes/api/chat-navigator.ts` as newline-delimited JSON events (`NavigatorEvent`); this stack has no edge functions. Why: the widget needs a raw streamed response.
+- Visitors are anonymous: `mission_leads` and `chat_messages` have no visitor policies and are written only through `src/lib/navigator/store.server.ts` after zod validation. Why: nobody outside the team may read leads or chats.
+- Voice input/output uses browser speech APIs only, touched inside effects and event handlers. Why: zero cost and SSR-safe.
+- The site uses one dark palette defined on `:root` in `src/styles.css` (no light theme). Why: matches the UPGRADRRR brand.

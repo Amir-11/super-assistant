@@ -1,0 +1,146 @@
+// Client-safe constants and helpers shared by the Navigator widget and its server code.
+import { z } from "zod";
+
+export const LANG_SETTINGS = ["auto", "en", "fr", "ar"] as const;
+export type LangSetting = (typeof LANG_SETTINGS)[number];
+export type Lang = Exclude<LangSetting, "auto">;
+
+export const MODULES = ["MOD-01 // APPS", "MOD-02 // WEBSITES", "MOD-03 // GRAPHIC DESIGN", "MOD-04 // DIGITAL MARKETING"] as const;
+
+export const SPEECH_LOCALE: Record<Lang, string> = { en: "en-US", fr: "fr-FR", ar: "ar-SA" };
+
+const ARABIC = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
+const FRENCH_WORDS =
+  /(^|[^\p{L}])(bonjour|salut|merci|je|j'ai|nous|vous|notre|votre|vos|nos|est|avec|pour|une|des|les|quel|quelle|quels|projet|tarifs?|délais?|lancer|besoin|voudrais|comment|combien|pouvez|s'il)([^\p{L}]|$)/iu;
+
+export function isArabic(text: string): boolean {
+  return ARABIC.test(text);
+}
+
+/** Best guess of the language a piece of text is written in. */
+export function detectLang(text: string): Lang {
+  if (isArabic(text)) return "ar";
+  if (/[éèêàùçôîûœ]/i.test(text) || FRENCH_WORDS.test(text)) return "fr";
+  return "en";
+}
+
+/** Removes markdown symbols and emojis so read-aloud speech sounds natural. */
+export function stripForSpeech(text: string): string {
+  return text
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/`([^`]*)`/g, "$1")
+    .replace(/^\s{0,3}(#{1,6}|>|[-*+]|\d+\.)\s+/gm, "")
+    .replace(/[*_~#|]+/g, "")
+    .replace(/\/\//g, ", ")
+    .replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}✓✦▶]/gu, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+export const chatMessageSchema = z.object({
+  role: z.enum(["user", "assistant"]),
+  content: z.string().min(1).max(4000),
+});
+
+export const chatRequestSchema = z.object({
+  conversationId: z.string().uuid(),
+  lang: z.enum(LANG_SETTINGS),
+  messages: z.array(chatMessageSchema).min(1).max(60),
+});
+
+export const leadSchema = z.object({
+  name: z.string().trim().min(1).max(100),
+  contact: z.string().trim().min(3).max(200),
+  modules: z.array(z.enum(MODULES)).min(1).max(MODULES.length),
+  brief: z.string().trim().min(5).max(2000),
+  language: z.enum(["en", "fr", "ar"]),
+  conversationId: z.string().uuid(),
+  transcript: z.array(chatMessageSchema).max(60),
+});
+export type LeadInput = z.infer<typeof leadSchema>;
+
+export type BriefPrefill = { name?: string; contact?: string; modules?: string[]; brief?: string };
+
+/** One line of the stream the chat route sends to the widget. */
+export type NavigatorEvent =
+  | { t: "delta"; v: string }
+  | { t: "form"; v: BriefPrefill }
+  | { t: "error"; v: string };
+
+type Strings = {
+  chips: { label: string; start?: boolean }[];
+  welcome: string;
+  placeholder: string;
+  thinking: string;
+  listening: string;
+  formIntro: string;
+  formTitle: string;
+  name: string;
+  contact: string;
+  modules: string;
+  brief: string;
+  transmit: string;
+  transmitting: string;
+  done: string;
+  formError: string;
+  chatError: string;
+};
+
+export const STRINGS: Record<Lang, Strings> = {
+  en: {
+    chips: [{ label: "Explore Modules" }, { label: "View Missions" }, { label: "Start a Project", start: true }, { label: "Pricing & Timeline" }],
+    welcome: "Comms online. I'm the UPGRADRRR Navigator — ask me about our modules, our cleared missions, or start your own project.",
+    placeholder: "Type your message…",
+    thinking: "Navigator is thinking…",
+    listening: "Listening…",
+    formIntro: "Mission logged. Fill in your brief below and we'll take it from there.",
+    formTitle: "TRANSMIT MISSION BRIEF",
+    name: "Name",
+    contact: "Email or WhatsApp",
+    modules: "Needed module(s)",
+    brief: "Project brief",
+    transmit: "Transmit brief",
+    transmitting: "Transmitting…",
+    done: "✓ MISSION TRANSMITTED — WE REPLY WITHIN 24H",
+    formError: "Transmission failed. Check the fields and try again.",
+    chatError: "Signal lost. Please try again in a moment.",
+  },
+  fr: {
+    chips: [{ label: "Nos Modules" }, { label: "Nos Missions" }, { label: "Lancer un Projet", start: true }, { label: "Tarifs & Délais" }],
+    welcome: "Comms en ligne. Je suis le Navigator d'UPGRADRRR — posez-moi vos questions sur nos modules, nos missions, ou lancez votre projet.",
+    placeholder: "Écrivez votre message…",
+    thinking: "Le Navigator réfléchit…",
+    listening: "Écoute en cours…",
+    formIntro: "Mission enregistrée. Remplissez votre brief ci-dessous et on s'occupe du reste.",
+    formTitle: "TRANSMETTRE LE BRIEF",
+    name: "Nom",
+    contact: "Email ou WhatsApp",
+    modules: "Module(s) souhaité(s)",
+    brief: "Brief du projet",
+    transmit: "Transmettre le brief",
+    transmitting: "Transmission…",
+    done: "✓ MISSION TRANSMISE — RÉPONSE SOUS 24H",
+    formError: "Échec de la transmission. Vérifiez les champs et réessayez.",
+    chatError: "Signal perdu. Réessayez dans un instant.",
+  },
+  ar: {
+    chips: [{ label: "استكشف الخدمات" }, { label: "مشاريعنا السابقة" }, { label: "ابدأ مشروعك", start: true }, { label: "الأسعار والمدة" }],
+    welcome: "الاتصال جاهز. أنا Navigator من UPGRADRRR — اسألني عن خدماتنا ومشاريعنا السابقة، أو ابدأ مشروعك الآن.",
+    placeholder: "اكتب رسالتك…",
+    thinking: "المساعد يفكر…",
+    listening: "جارٍ الاستماع…",
+    formIntro: "تم تسجيل المهمة. املأ ملخص مشروعك في الأسفل وسنتكفل بالباقي.",
+    formTitle: "إرسال ملخص المهمة",
+    name: "الاسم",
+    contact: "البريد الإلكتروني أو واتساب",
+    modules: "الخدمات المطلوبة",
+    brief: "ملخص المشروع",
+    transmit: "إرسال الملخص",
+    transmitting: "جارٍ الإرسال…",
+    done: "✓ تم إرسال المهمة — نرد خلال 24 ساعة",
+    formError: "فشل الإرسال. تحقق من الحقول وحاول مجدداً.",
+    chatError: "انقطع الاتصال. حاول مجدداً بعد لحظة.",
+  },
+};

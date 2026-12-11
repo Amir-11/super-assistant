@@ -10,33 +10,43 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiChatNavigatorRouteImport } from './routes/api/chat-navigator'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiChatNavigatorRoute = ApiChatNavigatorRouteImport.update({
+  id: '/api/chat-navigator',
+  path: '/api/chat-navigator',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/api/chat-navigator': typeof ApiChatNavigatorRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/api/chat-navigator': typeof ApiChatNavigatorRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/api/chat-navigator': typeof ApiChatNavigatorRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/api/chat-navigator'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/api/chat-navigator'
+  id: '__root__' | '/' | '/api/chat-navigator'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApiChatNavigatorRoute: typeof ApiChatNavigatorRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +58,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/chat-navigator': {
+      id: '/api/chat-navigator'
+      path: '/api/chat-navigator'
+      fullPath: '/api/chat-navigator'
+      preLoaderRoute: typeof ApiChatNavigatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApiChatNavigatorRoute: ApiChatNavigatorRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
