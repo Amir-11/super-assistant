@@ -34,7 +34,7 @@ function Index() {
       />
       <div className="relative mx-auto flex min-h-screen max-w-5xl flex-col px-5 pb-32 pt-8 sm:px-8">
         <header className="flex items-center justify-between rounded-2xl border border-border bg-background/40 px-4 py-3 backdrop-blur-xl">
-          <span className="font-display text-base font-black tracking-tight">
+          <span className="font-display text-base font-extrabold tracking-tight">
             UPGRADR<span className="text-accent">RR</span>
           </span>
           <span className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">LVL 00 // Spawn</span>
@@ -42,7 +42,7 @@ function Index() {
 
         <section className="mt-20 sm:mt-28">
           <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-accent">Independent digital agency</p>
-          <h1 className="mt-5 max-w-3xl font-display text-4xl font-black leading-[1.05] tracking-tight sm:text-6xl">
+          <h1 className="mt-5 max-w-3xl font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] sm:text-6xl">
             Level up your <span className="text-accent">digital world</span>
           </h1>
           <p className="mt-6 max-w-xl text-base text-muted-foreground sm:text-lg">

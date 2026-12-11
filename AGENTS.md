@@ -38,3 +38,4 @@ use the editor.
 - The site uses one dark palette defined on `:root` in `src/styles.css` (no light theme). Why: matches the UPGRADRRR brand.
 - Voice conversation mode is a loop in `NavigatorChat.tsx` (listen → send → speak → listen) driven by one effect on call/busy/speaking/listening state; it ends itself after `MAX_SILENT_ROUNDS` silent rounds. Why: hands-free talking without a paid voice model, and no endless mic loop.
 - The Navigator opens as a centered modal dialog (`role="dialog"`, backdrop and Escape close it) with a presence pane and a conversation pane; lime is reserved for the talk button and live status, other controls stay neutral. Why: the owner wants a big, restrained, premium popup.
+- Fonts are loaded once in `__root.tsx` and named only through the `--font-sans`, `--font-display` and `--font-mono` tokens, each with an Arabic fallback family. Why: one place to change typography, and Arabic text never falls back to a system font.

@@ -192,9 +192,9 @@ export function NavigatorChat() {
           <div className="flex items-center gap-3 pe-10 md:flex-col md:gap-5 md:pe-0 md:pt-6 md:text-center">
             <Avatar active={active} size="size-12 md:size-32" />
             <div className="min-w-0">
-              <p className="hidden font-mono text-[9px] tracking-[0.25em] text-muted-foreground md:block">LVL 00 // COMMS TERMINAL</p>
-              <h2 className="truncate font-display text-sm font-bold tracking-tight text-foreground md:mt-2 md:text-lg">Navigator AI</h2>
-              <p role="status" aria-live="polite" className="mt-1 flex items-center gap-2 font-mono text-[10px] tracking-widest text-muted-foreground md:justify-center">
+              <p className="hidden font-mono text-[10px] font-medium tracking-[0.18em] text-muted-foreground md:block">LVL 00 // COMMS TERMINAL</p>
+              <h2 className="truncate font-display text-sm font-semibold tracking-tight text-foreground md:mt-2 md:text-xl">Navigator AI</h2>
+              <p role="status" aria-live="polite" className="mt-1 flex items-center gap-2 font-mono text-[11px] tracking-[0.12em] text-muted-foreground md:justify-center">
                 <Waveform active={active} />
                 <span className="truncate">{statusText}</span>
               </p>
@@ -207,7 +207,7 @@ export function NavigatorChat() {
                 type="button"
                 aria-label={call ? "End voice conversation" : "Start voice conversation"}
                 onClick={toggleCall}
-                className={`flex h-11 items-center justify-center gap-2.5 rounded-full px-4 font-mono text-xs font-semibold tracking-widest transition-colors ${
+                className={`flex h-11 items-center justify-center gap-2.5 rounded-full px-4 text-sm font-semibold transition-colors ${
                   call
                     ? "border border-border-strong text-foreground hover:bg-foreground/10"
                     : "bg-accent text-accent-foreground hover:bg-accent/90"
@@ -222,7 +222,7 @@ export function NavigatorChat() {
                     <li
                       key={step.id}
                       aria-current={step.id === phase ? "step" : undefined}
-                      className={`flex items-center gap-2 truncate rounded-lg border px-2.5 py-1.5 font-mono text-[10px] font-semibold tracking-wider transition-colors ${
+                      className={`flex items-center gap-2 truncate rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
                         step.id === phase ? "border-accent/60 text-accent" : "border-border text-muted-foreground"
                       }`}
                     >
@@ -232,7 +232,7 @@ export function NavigatorChat() {
                   ))}
                 </ol>
               ) : (
-                <p className="hidden text-center text-xs leading-relaxed text-muted-foreground md:block">{s.talkSub}</p>
+                <p className="hidden text-center text-[13px] leading-relaxed text-muted-foreground md:block">{s.talkSub}</p>
               )}
             </div>
           )}
@@ -246,7 +246,7 @@ export function NavigatorChat() {
                   role="radio"
                   aria-checked={langSetting === l}
                   onClick={() => setLangSetting(l)}
-                  className={`rounded-full px-2.5 py-1 font-mono text-[10px] font-semibold tracking-widest transition-colors ${
+                  className={`rounded-full px-2.5 py-1 font-mono text-[11px] font-medium tracking-wider transition-colors ${
                     langSetting === l ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
@@ -333,7 +333,7 @@ export function NavigatorChat() {
                   suggestion={chip.label}
                   disabled={busy}
                   onClick={(text) => send(text, chip.start === true)}
-                  className="h-8 border-border bg-transparent px-3.5 text-xs font-normal text-muted-foreground hover:border-border-strong hover:bg-foreground/5 hover:text-foreground"
+                  className="h-8 border-border bg-transparent px-3.5 text-[13px] font-normal text-muted-foreground hover:border-border-strong hover:bg-foreground/5 hover:text-foreground"
                 />
               ))}
             </Suggestions>
@@ -347,7 +347,7 @@ export function NavigatorChat() {
                 onChange={(e) => setInput(e.target.value)}
                 placeholder={dictation.listening ? s.listening : s.placeholder}
                 dir={rtl || isArabic(input) ? "rtl" : "ltr"}
-                className="max-h-28 min-h-11 text-sm"
+                className="max-h-28 min-h-11 text-[15px]"
               />
               <PromptInputFooter className="justify-between">
                 <PromptInputTools>
@@ -381,9 +381,9 @@ export function NavigatorChat() {
 
 type Phase = "listen" | "think" | "speak";
 
-const BOT_TEXT = "text-[15px] leading-relaxed";
+const BOT_TEXT = "text-[15px] leading-[1.65]";
 const USER_BUBBLE =
-  "group-[.is-user]:rounded-2xl group-[.is-user]:rounded-ee-md group-[.is-user]:bg-secondary group-[.is-user]:px-4 group-[.is-user]:py-2.5 group-[.is-user]:text-secondary-foreground";
+  "group-[.is-user]:rounded-2xl group-[.is-user]:rounded-ee-md group-[.is-user]:bg-secondary group-[.is-user]:px-4 group-[.is-user]:py-2.5 group-[.is-user]:text-[15px] group-[.is-user]:leading-snug group-[.is-user]:text-secondary-foreground";
 
 function SpeakAction({ speaking, onSpeak, onStop }: { speaking: boolean; onSpeak: () => void; onStop: () => void }) {
   return (
