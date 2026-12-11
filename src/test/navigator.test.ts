@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { detectLang, isArabic, leadSchema, stripForSpeech } from "@/lib/navigator/config";
+import { detectLang, isArabic, leadSchema, pickVoiceIndex, stripForSpeech } from "@/lib/navigator/config";
 import { summarizeTranscript } from "@/lib/navigator/store.server";
 
 describe("navigator language detection", () => {
@@ -48,5 +48,22 @@ describe("mission lead rules", () => {
         { role: "assistant", content: "Mission logged" },
       ]),
     ).toBe("Visitor: I need an app\nAI: Mission logged");
+  });
+});
+
+describe("voice choice", () => {
+  const voices = [
+    { name: "eSpeak English", lang: "en-US", localService: true },
+    { name: "Microsoft David", lang: "en-US", localService: true },
+    { name: "Google US English", lang: "en-US", localService: false },
+    { name: "Microsoft Aria Online (Natural)", lang: "en-US", localService: false },
+    { name: "Google français", lang: "fr-FR", localService: false },
+  ];
+  it("prefers the most natural voice for the language", () => {
+    expect(pickVoiceIndex(voices, "en")).toBe(3);
+    expect(pickVoiceIndex(voices, "fr")).toBe(4);
+  });
+  it("reports when no voice speaks the language", () => {
+    expect(pickVoiceIndex(voices, "ar")).toBe(-1);
   });
 });

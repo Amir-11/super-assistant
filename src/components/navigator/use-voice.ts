@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { SPEECH_LOCALE, stripForSpeech, type Lang } from "@/lib/navigator/config";
+import { SPEECH_LOCALE, pickVoiceIndex, stripForSpeech, type Lang } from "@/lib/navigator/config";
 
 type RecognitionResultEvent = {
   resultIndex: number;
@@ -30,6 +30,8 @@ export function useSpeaker() {
 
   useEffect(() => {
     setSupported("speechSynthesis" in window);
+    // Voices load in the background; asking early means the best one is ready for the first reply.
+    if ("speechSynthesis" in window) window.speechSynthesis.getVoices();
     return () => {
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     };
@@ -50,8 +52,11 @@ export function useSpeaker() {
     synth.cancel();
     const utterance = new SpeechSynthesisUtterance(clean);
     utterance.lang = SPEECH_LOCALE[lang];
-    const voice = synth.getVoices().find((v) => v.lang.toLowerCase().startsWith(lang));
+    const voices = synth.getVoices();
+    const voice = voices[pickVoiceIndex(voices, lang)];
     if (voice) utterance.voice = voice;
+    utterance.rate = 1.03;
+    utterance.pitch = 1.05;
     utterance.onstart = () => setSpeakingId(id);
     const clear = () => setSpeakingId((current) => (current === id ? null : current));
     utterance.onend = clear;

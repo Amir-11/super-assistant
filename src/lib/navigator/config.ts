@@ -24,6 +24,32 @@ export function detectLang(text: string): Lang {
   return "en";
 }
 
+export type VoiceInfo = { name: string; lang: string; localService: boolean };
+
+/** Index of the most natural-sounding installed voice for a language, or -1 when none speaks it. */
+export function pickVoiceIndex(voices: readonly VoiceInfo[], lang: Lang): number {
+  const locale = SPEECH_LOCALE[lang].toLowerCase();
+  let best = -1;
+  let bestScore = -Infinity;
+  voices.forEach((v, i) => {
+    const code = v.lang.toLowerCase().replace("_", "-");
+    if (!code.startsWith(lang)) return;
+    let score = 0;
+    if (/natural|neural/i.test(v.name)) score += 6;
+    if (/premium|enhanced/i.test(v.name)) score += 5;
+    if (/google/i.test(v.name)) score += 4;
+    if (/online|siri/i.test(v.name)) score += 3;
+    if (!v.localService) score += 1;
+    if (code === locale) score += 1;
+    if (/espeak|compact|pico|festival/i.test(v.name)) score -= 6;
+    if (score > bestScore) {
+      bestScore = score;
+      best = i;
+    }
+  });
+  return best;
+}
+
 /** Removes markdown symbols and emojis so read-aloud speech sounds natural. */
 export function stripForSpeech(text: string): string {
   return text
@@ -79,6 +105,7 @@ type Strings = {
   callEnd: string;
   callActive: string;
   launcherTalk: string;
+  tagline: string;
   talkCta: string;
   talkSub: string;
   stepListen: string;
@@ -108,6 +135,7 @@ export const STRINGS: Record<Lang, Strings> = {
     callEnd: "End voice conversation",
     callActive: "VOICE LINK ACTIVE",
     launcherTalk: "TALK TO ME",
+    tagline: "TALKING AI · ONLINE",
     talkCta: "TAP TO TALK WITH ME",
     talkSub: "I listen and answer out loud — EN / FR / AR",
     stepListen: "LISTENING",
@@ -135,6 +163,7 @@ export const STRINGS: Record<Lang, Strings> = {
     callEnd: "Terminer la conversation vocale",
     callActive: "LIAISON VOCALE ACTIVE",
     launcherTalk: "PARLEZ-MOI",
+    tagline: "IA PARLANTE · EN LIGNE",
     talkCta: "APPUYEZ POUR ME PARLER",
     talkSub: "J'écoute et je réponds à voix haute — EN / FR / AR",
     stepListen: "ÉCOUTE",
@@ -162,6 +191,7 @@ export const STRINGS: Record<Lang, Strings> = {
     callEnd: "إنهاء المحادثة الصوتية",
     callActive: "الاتصال الصوتي نشط",
     launcherTalk: "تحدث معي",
+    tagline: "ذكاء يتكلم · متصل",
     talkCta: "اضغط لتتحدث معي",
     talkSub: "أستمع وأجيب بصوت مسموع — EN / FR / AR",
     stepListen: "أستمع",
