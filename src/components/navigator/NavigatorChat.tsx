@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { MicIcon, PhoneIcon, PhoneOffIcon, SquareIcon, Volume2Icon, VolumeXIcon, XIcon } from "lucide-react";
+import { MicIcon, PhoneOffIcon, SquareIcon, Volume2Icon, VolumeXIcon, XIcon } from "lucide-react";
 import avatar from "@/assets/ai-avatar.png.asset.json";
 import { Conversation, ConversationContent, ConversationScrollButton } from "@/components/ai-elements/conversation";
 import { Message, MessageAction, MessageActions, MessageContent, MessageResponse } from "@/components/ai-elements/message";
@@ -24,8 +24,9 @@ function Waveform({ active }: { active: boolean }) {
 function Avatar({ active, size }: { active: boolean; size: string }) {
   return (
     <span className={`relative inline-flex shrink-0 rounded-full ${size}`}>
-      <span aria-hidden className={`absolute -inset-1 rounded-full border-2 border-accent ${active ? "nav-ring" : "opacity-60"}`} />
-      <img src={avatar.url} alt="" width={96} height={96} className="size-full rounded-full object-cover" />
+      <span aria-hidden className={`absolute -inset-1 rounded-full border-2 border-accent ${active ? "nav-ring" : "nav-breathe"}`} />
+      {active && <span aria-hidden className="nav-ripple absolute -inset-1 rounded-full border border-accent" />}
+      <img src={avatar.url} alt="" width={96} height={96} className={`size-full rounded-full object-cover ${active ? "nav-talk" : "nav-float"}`} />
     </span>
   );
 }
@@ -34,6 +35,10 @@ const MAX_SILENT_ROUNDS = 3;
 
 export function NavigatorChat() {
   const [open, setOpen] = useState(false);
+  // Opens by itself on larger screens; phones keep the launcher so the page stays visible.
+  useEffect(() => {
+    if (window.matchMedia("(min-width: 640px)").matches) setOpen(true);
+  }, []);
   const [langSetting, setLangSetting] = useState<LangSetting>("auto");
   const [autoLang, setAutoLang] = useState<Lang>("en");
   const [voiceOn, setVoiceOn] = useState(false);
@@ -134,7 +139,12 @@ export function NavigatorChat() {
             <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-70" />
             <span className="relative inline-flex size-2 rounded-full bg-accent" />
           </span>
-          AI // ONLINE
+          <span className="flex flex-col items-start gap-0.5 leading-none">
+            <span>AI // ONLINE</span>
+            <span className="flex items-center gap-1.5 text-[10px] text-accent">
+              <MicIcon className="size-3" /> {s.launcherTalk}
+            </span>
+          </span>
         </span>
       </button>
     );
@@ -152,7 +162,7 @@ export function NavigatorChat() {
             <XIcon className="size-4" />
           </button>
         </div>
-        <div className="mt-1 grid grid-cols-[auto_minmax(0,1fr)_auto_auto] items-center gap-2">
+        <div className="mt-1 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3">
           <Avatar active={active} size="size-10" />
           <div className="min-w-0">
             <h2 className="truncate font-mono text-xs font-semibold tracking-wider text-foreground">UPGRADRRR AI // NAVIGATOR</h2>
@@ -161,18 +171,6 @@ export function NavigatorChat() {
               {dictation.listening ? s.listening : call ? s.callActive : "ONLINE"}
             </div>
           </div>
-          {speaker.supported && dictation.supported && (
-            <button
-              type="button"
-              aria-pressed={call}
-              aria-label={call ? "End voice conversation" : "Start voice conversation"}
-              title={call ? s.callEnd : s.callStart}
-              onClick={toggleCall}
-              className={`rounded-lg border p-2 transition-colors ${call ? "border-accent bg-accent text-accent-foreground" : "border-border-strong text-muted-foreground hover:text-foreground"}`}
-            >
-              {call ? <PhoneOffIcon className="size-4" /> : <PhoneIcon className="size-4" />}
-            </button>
-          )}
           {speaker.supported && (
             <button
               type="button"
@@ -205,6 +203,16 @@ export function NavigatorChat() {
           ))}
         </div>
       </header>
+
+      {speaker.supported && dictation.supported && (
+        <VoiceStage
+          call={call}
+          phase={dictation.listening ? "listen" : busy ? "think" : speaking ? "speak" : "listen"}
+          strings={s}
+          rtl={rtl}
+          onToggle={toggleCall}
+        />
+      )}
 
       <Conversation className="min-h-0">
         <ConversationContent className="gap-5 p-3">
@@ -317,5 +325,86 @@ function SpeakAction({ speaking, onSpeak, onStop }: { speaking: boolean; onSpeak
     >
       {speaking ? <SquareIcon className="size-3.5" /> : <Volume2Icon className="size-3.5" />}
     </MessageAction>
+  );
+}
+
+type Phase = "listen" | "think" | "speak";
+
+function VoiceStage({
+  call,
+  phase,
+  strings: s,
+  rtl,
+  onToggle,
+}: {
+  call: boolean;
+  phase: Phase;
+  strings: (typeof STRINGS)[Lang];
+  rtl: boolean;
+  onToggle: () => void;
+}) {
+  if (!call) {
+    return (
+      <div className="border-b border-border px-3 py-2.5" dir={rtl ? "rtl" : "ltr"}>
+        <button
+          type="button"
+          aria-label="Start voice conversation"
+          onClick={onToggle}
+          className="nav-cta group grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-xl border border-accent/70 bg-accent/10 px-3 py-2.5 text-start transition-colors hover:bg-accent/20"
+        >
+          <span className="relative flex size-10 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground">
+            <span aria-hidden className="nav-ripple absolute inset-0 rounded-full border border-accent" />
+            <MicIcon className="size-5" />
+          </span>
+          <span className="min-w-0">
+            <span className="block truncate font-mono text-xs font-semibold tracking-widest text-accent">{s.talkCta}</span>
+            <span className="mt-0.5 block truncate text-xs text-muted-foreground">{s.talkSub}</span>
+          </span>
+          <Waveform active />
+        </button>
+      </div>
+    );
+  }
+
+  const steps: { id: Phase; label: string }[] = [
+    { id: "listen", label: s.stepListen },
+    { id: "think", label: s.stepThink },
+    { id: "speak", label: s.stepSpeak },
+  ];
+  return (
+    <div className="border-b border-border bg-accent/5 px-3 py-3" dir={rtl ? "rtl" : "ltr"} role="status" aria-live="polite">
+      <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4">
+        <Avatar active={phase !== "think"} size="size-16" />
+        <div className="min-w-0">
+          <p className="truncate font-mono text-[10px] tracking-widest text-muted-foreground">{s.callActive}</p>
+          <p className="mt-1 flex items-center gap-2 font-mono text-sm font-semibold tracking-wider text-accent">
+            <Waveform active={phase !== "think"} />
+            <span className="truncate">{steps.find((x) => x.id === phase)?.label}</span>
+          </p>
+        </div>
+        <button
+          type="button"
+          aria-label="End voice conversation"
+          title={s.callEnd}
+          onClick={onToggle}
+          className="flex size-10 shrink-0 items-center justify-center rounded-full bg-destructive text-destructive-foreground transition-transform hover:scale-105"
+        >
+          <PhoneOffIcon className="size-4" />
+        </button>
+      </div>
+      <ol className="mt-3 grid grid-cols-3 gap-1.5">
+        {steps.map((step, i) => (
+          <li
+            key={step.id}
+            aria-current={step.id === phase ? "step" : undefined}
+            className={`truncate rounded-md border px-2 py-1 text-center font-mono text-[10px] font-semibold tracking-wider transition-colors ${
+              step.id === phase ? "border-accent bg-accent text-accent-foreground" : "border-border-strong text-muted-foreground"
+            }`}
+          >
+            {i + 1} · {step.label}
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }

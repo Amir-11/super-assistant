@@ -78,6 +78,12 @@ type Strings = {
   callStart: string;
   callEnd: string;
   callActive: string;
+  launcherTalk: string;
+  talkCta: string;
+  talkSub: string;
+  stepListen: string;
+  stepThink: string;
+  stepSpeak: string;
   formIntro: string;
   formTitle: string;
   name: string;
@@ -94,13 +100,19 @@ type Strings = {
 export const STRINGS: Record<Lang, Strings> = {
   en: {
     chips: [{ label: "Explore Modules" }, { label: "View Missions" }, { label: "Start a Project", start: true }, { label: "Pricing & Timeline" }],
-    welcome: "Comms online. I'm the UPGRADRRR Navigator — ask me about our modules, our cleared missions, or start your own project.",
+    welcome: "Comms online. I'm the UPGRADRRR Navigator, a talking AI — tap the mic above to speak with me, or type. Ask about our modules, our cleared missions, or start your project.",
     placeholder: "Type your message…",
     thinking: "Navigator is thinking…",
     listening: "Listening…",
     callStart: "Start voice conversation",
     callEnd: "End voice conversation",
     callActive: "VOICE LINK ACTIVE",
+    launcherTalk: "TALK TO ME",
+    talkCta: "TAP TO TALK WITH ME",
+    talkSub: "I listen and answer out loud — EN / FR / AR",
+    stepListen: "LISTENING",
+    stepThink: "THINKING",
+    stepSpeak: "SPEAKING",
     formIntro: "Mission logged. Fill in your brief below and we'll take it from there.",
     formTitle: "TRANSMIT MISSION BRIEF",
     name: "Name",
@@ -115,13 +127,19 @@ export const STRINGS: Record<Lang, Strings> = {
   },
   fr: {
     chips: [{ label: "Nos Modules" }, { label: "Nos Missions" }, { label: "Lancer un Projet", start: true }, { label: "Tarifs & Délais" }],
-    welcome: "Comms en ligne. Je suis le Navigator d'UPGRADRRR — posez-moi vos questions sur nos modules, nos missions, ou lancez votre projet.",
+    welcome: "Comms en ligne. Je suis le Navigator d'UPGRADRRR, une IA qui parle — appuyez sur le micro ci-dessus pour me parler, ou écrivez. Modules, missions, ou lancez votre projet.",
     placeholder: "Écrivez votre message…",
     thinking: "Le Navigator réfléchit…",
     listening: "Écoute en cours…",
     callStart: "Démarrer la conversation vocale",
     callEnd: "Terminer la conversation vocale",
     callActive: "LIAISON VOCALE ACTIVE",
+    launcherTalk: "PARLEZ-MOI",
+    talkCta: "APPUYEZ POUR ME PARLER",
+    talkSub: "J'écoute et je réponds à voix haute — EN / FR / AR",
+    stepListen: "ÉCOUTE",
+    stepThink: "RÉFLEXION",
+    stepSpeak: "PAROLE",
     formIntro: "Mission enregistrée. Remplissez votre brief ci-dessous et on s'occupe du reste.",
     formTitle: "TRANSMETTRE LE BRIEF",
     name: "Nom",
@@ -136,13 +154,19 @@ export const STRINGS: Record<Lang, Strings> = {
   },
   ar: {
     chips: [{ label: "استكشف الخدمات" }, { label: "مشاريعنا السابقة" }, { label: "ابدأ مشروعك", start: true }, { label: "الأسعار والمدة" }],
-    welcome: "الاتصال جاهز. أنا Navigator من UPGRADRRR — اسألني عن خدماتنا ومشاريعنا السابقة، أو ابدأ مشروعك الآن.",
+    welcome: "الاتصال جاهز. أنا Navigator من UPGRADRRR، ذكاء اصطناعي يتكلم — اضغط على الميكروفون في الأعلى لتتحدث معي أو اكتب. اسألني عن خدماتنا ومشاريعنا، أو ابدأ مشروعك.",
     placeholder: "اكتب رسالتك…",
     thinking: "المساعد يفكر…",
     listening: "جارٍ الاستماع…",
     callStart: "ابدأ محادثة صوتية",
     callEnd: "إنهاء المحادثة الصوتية",
     callActive: "الاتصال الصوتي نشط",
+    launcherTalk: "تحدث معي",
+    talkCta: "اضغط لتتحدث معي",
+    talkSub: "أستمع وأجيب بصوت مسموع — EN / FR / AR",
+    stepListen: "أستمع",
+    stepThink: "أفكر",
+    stepSpeak: "أتكلم",
     formIntro: "تم تسجيل المهمة. املأ ملخص مشروعك في الأسفل وسنتكفل بالباقي.",
     formTitle: "إرسال ملخص المهمة",
     name: "الاسم",
