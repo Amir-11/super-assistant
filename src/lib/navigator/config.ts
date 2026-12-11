@@ -75,6 +75,9 @@ type Strings = {
   placeholder: string;
   thinking: string;
   listening: string;
+  callStart: string;
+  callEnd: string;
+  callActive: string;
   formIntro: string;
   formTitle: string;
   name: string;
@@ -95,6 +98,9 @@ export const STRINGS: Record<Lang, Strings> = {
     placeholder: "Type your message…",
     thinking: "Navigator is thinking…",
     listening: "Listening…",
+    callStart: "Start voice conversation",
+    callEnd: "End voice conversation",
+    callActive: "VOICE LINK ACTIVE",
     formIntro: "Mission logged. Fill in your brief below and we'll take it from there.",
     formTitle: "TRANSMIT MISSION BRIEF",
     name: "Name",
@@ -113,6 +119,9 @@ export const STRINGS: Record<Lang, Strings> = {
     placeholder: "Écrivez votre message…",
     thinking: "Le Navigator réfléchit…",
     listening: "Écoute en cours…",
+    callStart: "Démarrer la conversation vocale",
+    callEnd: "Terminer la conversation vocale",
+    callActive: "LIAISON VOCALE ACTIVE",
     formIntro: "Mission enregistrée. Remplissez votre brief ci-dessous et on s'occupe du reste.",
     formTitle: "TRANSMETTRE LE BRIEF",
     name: "Nom",
@@ -131,6 +140,9 @@ export const STRINGS: Record<Lang, Strings> = {
     placeholder: "اكتب رسالتك…",
     thinking: "المساعد يفكر…",
     listening: "جارٍ الاستماع…",
+    callStart: "ابدأ محادثة صوتية",
+    callEnd: "إنهاء المحادثة الصوتية",
+    callActive: "الاتصال الصوتي نشط",
     formIntro: "تم تسجيل المهمة. املأ ملخص مشروعك في الأسفل وسنتكفل بالباقي.",
     formTitle: "إرسال ملخص المهمة",
     name: "الاسم",

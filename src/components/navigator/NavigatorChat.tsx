@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { MicIcon, SquareIcon, Volume2Icon, VolumeXIcon, XIcon } from "lucide-react";
+import { MicIcon, PhoneIcon, PhoneOffIcon, SquareIcon, Volume2Icon, VolumeXIcon, XIcon } from "lucide-react";
 import avatar from "@/assets/ai-avatar.png.asset.json";
 import { Conversation, ConversationContent, ConversationScrollButton } from "@/components/ai-elements/conversation";
 import { Message, MessageAction, MessageActions, MessageContent, MessageResponse } from "@/components/ai-elements/message";
@@ -30,11 +30,18 @@ function Avatar({ active, size }: { active: boolean; size: string }) {
   );
 }
 
+const MAX_SILENT_ROUNDS = 3;
+
 export function NavigatorChat() {
   const [open, setOpen] = useState(false);
   const [langSetting, setLangSetting] = useState<LangSetting>("auto");
   const [autoLang, setAutoLang] = useState<Lang>("en");
   const [voiceOn, setVoiceOn] = useState(false);
+  // Voice conversation: listen, send, speak the reply, listen again, until ended.
+  const [call, setCall] = useState(false);
+  const callRef = useRef(false);
+  callRef.current = call;
+  const silentRounds = useRef(0);
   const [input, setInput] = useState("");
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const chat = useNavigatorChat();
@@ -59,7 +66,7 @@ export function NavigatorChat() {
         forceForm,
         fallbackText: forceForm ? STRINGS[replyLang].formIntro : STRINGS[replyLang].chatError,
         onDone: (m) => {
-          if (voiceRef.current) speaker.speak(m.id, m.text, langSetting === "auto" ? detectLang(m.text) : langSetting);
+          if (voiceRef.current || callRef.current) speaker.speak(m.id, m.text, langSetting === "auto" ? detectLang(m.text) : langSetting);
         },
       });
       textareaRef.current?.focus();
@@ -67,7 +74,32 @@ export function NavigatorChat() {
     [busy, chat, langSetting, speaker],
   );
 
-  const dictation = useDictation({ onText: setInput, onFinal: (text) => send(text) });
+  const dictation = useDictation({
+    onText: setInput,
+    onFinal: (text) => {
+      silentRounds.current = 0;
+      send(text);
+    },
+    // Three silent rounds in a row end a voice conversation instead of listening forever.
+    onSilence: () => {
+      if (callRef.current && ++silentRounds.current >= MAX_SILENT_ROUNDS) setCall(false);
+    },
+  });
+
+  const { listening, start: startListening } = dictation;
+  const speaking = speaker.speakingId !== null;
+  useEffect(() => {
+    if (call && !busy && !speaking && !listening) startListening(lang);
+  }, [call, busy, speaking, listening, lang, startListening]);
+
+  const toggleCall = () => {
+    silentRounds.current = 0;
+    if (call) {
+      speaker.stop();
+      dictation.stop();
+    }
+    setCall(!call);
+  };
 
   useEffect(() => {
     if (open) textareaRef.current?.focus();
@@ -75,6 +107,7 @@ export function NavigatorChat() {
 
   const close = () => {
     setOpen(false);
+    setCall(false);
     speaker.stop();
     dictation.stop();
   };
@@ -119,15 +152,27 @@ export function NavigatorChat() {
             <XIcon className="size-4" />
           </button>
         </div>
-        <div className="mt-1 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3">
+        <div className="mt-1 grid grid-cols-[auto_minmax(0,1fr)_auto_auto] items-center gap-2">
           <Avatar active={active} size="size-10" />
           <div className="min-w-0">
             <h2 className="truncate font-mono text-xs font-semibold tracking-wider text-foreground">UPGRADRRR AI // NAVIGATOR</h2>
             <div className="mt-1 flex items-center gap-2 font-mono text-[10px] tracking-widest text-accent">
               <Waveform active={active} />
-              {dictation.listening ? s.listening : "ONLINE"}
+              {dictation.listening ? s.listening : call ? s.callActive : "ONLINE"}
             </div>
           </div>
+          {speaker.supported && dictation.supported && (
+            <button
+              type="button"
+              aria-pressed={call}
+              aria-label={call ? "End voice conversation" : "Start voice conversation"}
+              title={call ? s.callEnd : s.callStart}
+              onClick={toggleCall}
+              className={`rounded-lg border p-2 transition-colors ${call ? "border-accent bg-accent text-accent-foreground" : "border-border-strong text-muted-foreground hover:text-foreground"}`}
+            >
+              {call ? <PhoneOffIcon className="size-4" /> : <PhoneIcon className="size-4" />}
+            </button>
+          )}
           {speaker.supported && (
             <button
               type="button"

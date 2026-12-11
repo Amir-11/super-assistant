@@ -36,3 +36,4 @@ use the editor.
 - Visitors are anonymous: `mission_leads` and `chat_messages` have no visitor policies and are written only through `src/lib/navigator/store.server.ts` after zod validation. Why: nobody outside the team may read leads or chats.
 - Voice input/output uses browser speech APIs only, touched inside effects and event handlers. Why: zero cost and SSR-safe.
 - The site uses one dark palette defined on `:root` in `src/styles.css` (no light theme). Why: matches the UPGRADRRR brand.
+- Voice conversation mode is a loop in `NavigatorChat.tsx` (listen → send → speak → listen) driven by one effect on call/busy/speaking/listening state; it ends itself after `MAX_SILENT_ROUNDS` silent rounds. Why: hands-free talking without a paid voice model, and no endless mic loop.

@@ -44,6 +44,8 @@ export function useSpeaker() {
     if (!("speechSynthesis" in window)) return;
     const clean = stripForSpeech(text);
     if (!clean) return;
+    // Marked as speaking right away so a voice conversation never listens over its own reply.
+    setSpeakingId(id);
     const synth = window.speechSynthesis;
     synth.cancel();
     const utterance = new SpeechSynthesisUtterance(clean);
@@ -61,7 +63,7 @@ export function useSpeaker() {
 }
 
 /** Microphone dictation through the browser's speech recognition. */
-export function useDictation(handlers: { onText: (text: string) => void; onFinal: (text: string) => void }) {
+export function useDictation(handlers: { onText: (text: string) => void; onFinal: (text: string) => void; onSilence?: () => void }) {
   const [supported, setSupported] = useState(false);
   const [listening, setListening] = useState(false);
   const recRef = useRef<Recognition | null>(null);
@@ -100,6 +102,7 @@ export function useDictation(handlers: { onText: (text: string) => void; onFinal
       recRef.current = null;
       setListening(false);
       if (finalText.trim()) handlersRef.current.onFinal(finalText.trim());
+      else handlersRef.current.onSilence?.();
     };
     recRef.current = rec;
     setListening(true);
