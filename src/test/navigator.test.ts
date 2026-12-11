@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { detectLang, isArabic, leadSchema, pickVoiceIndex, stripForSpeech } from "@/lib/navigator/config";
+import { detectLang, isArabic, leadSchema, pickVoiceIndex, splitForSpeech, stripForSpeech, toSpeakable } from "@/lib/navigator/config";
 import { summarizeTranscript } from "@/lib/navigator/store.server";
 
 describe("navigator language detection", () => {
@@ -65,5 +65,21 @@ describe("voice choice", () => {
   });
   it("reports when no voice speaks the language", () => {
     expect(pickVoiceIndex(voices, "ar")).toBe(-1);
+  });
+});
+
+describe("spoken text", () => {
+  it("says the brand as a word in each language instead of spelling it", () => {
+    expect(toSpeakable("Bienvenue chez UPGRADRRR !", "fr")).toBe("Bienvenue chez Eupgrédeur !");
+    expect(toSpeakable("Welcome to UPGRADRRR.", "en")).toBe("Welcome to Upgrader.");
+    expect(toSpeakable("مرحبا بك في UPGRADRRR", "ar")).toBe("مرحبا بك في أبغريدر");
+  });
+  it("reads module codes and capitals as words", () => {
+    expect(toSpeakable("**MOD-02 // WEBSITES** is ready", "en")).toBe("Module 2, Websites is ready");
+    expect(toSpeakable("MOD-01 // APPS", "ar")).toBe("الوحدة 1, التطبيقات");
+  });
+  it("splits long replies into short sentences", () => {
+    expect(splitForSpeech("First one. Second one! ثالثة؟")).toEqual(["First one.", "Second one!", "ثالثة؟"]);
+    expect(splitForSpeech("word ".repeat(100)).every((c) => c.length <= 180)).toBe(true);
   });
 });

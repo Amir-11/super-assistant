@@ -237,6 +237,12 @@ export function NavigatorChat() {
             </div>
           )}
 
+          {speaker.missingVoice && (
+            <p role="status" className="rounded-lg border border-border px-3 py-2 text-xs leading-relaxed text-muted-foreground">
+              {s.noVoice}
+            </p>
+          )}
+
           <div className="flex items-center justify-between gap-2 md:mt-auto" dir="ltr">
             <div role="radiogroup" aria-label="Language" className="flex items-center gap-0.5 rounded-full border border-border p-0.5">
               {LANG_SETTINGS.map((l) => (

@@ -65,6 +65,48 @@ export function stripForSpeech(text: string): string {
     .trim();
 }
 
+const AR_SPOKEN: [RegExp, string][] = [
+  [/GRAPHIC DESIGN/gi, "التصميم الجرافيكي"],
+  [/DIGITAL MARKETING/gi, "التسويق الرقمي"],
+  [/WEBSITES/gi, "المواقع"],
+  [/APPS/g, "التطبيقات"],
+  [/Navigator/gi, "نافيغيتور"],
+];
+
+/**
+ * Text as it should be read aloud in a language: markdown removed, the brand name written the way
+ * it is pronounced (voices otherwise spell UPGRADRRR letter by letter), module codes expanded and
+ * shouted capitals lowered so they are read as words.
+ */
+export function toSpeakable(text: string, lang: Lang): string {
+  let out = stripForSpeech(text);
+  const brand = { en: "Upgrader", fr: "Eupgrédeur", ar: "أبغريدر" }[lang];
+  out = out.replace(/upgradr+/gi, brand);
+  out = out.replace(/MOD-0*(\d+)/gi, lang === "ar" ? "الوحدة $1" : "Module $1");
+  if (lang === "ar") {
+    for (const [pattern, spoken] of AR_SPOKEN) out = out.replace(pattern, spoken);
+  }
+  out = out.replace(/\b[A-ZÀ-Ý]{3,}\b/g, (w) => w.charAt(0) + w.slice(1).toLowerCase());
+  return out.replace(/\s+,/g, ",").replace(/(,\s*){2,}/g, ", ").replace(/\s+/g, " ").trim();
+}
+
+/** Splits speech into short sentences: browsers cut off or stall on one long utterance. */
+export function splitForSpeech(text: string, max = 180): string[] {
+  const sentences = text.match(/[^.!?؟۔\n]+[.!?؟۔]*/g) ?? [];
+  const chunks: string[] = [];
+  for (const raw of sentences) {
+    let rest = raw.trim();
+    while (rest.length > max) {
+      const cut = rest.lastIndexOf(" ", max);
+      const at = cut > 40 ? cut : max;
+      chunks.push(rest.slice(0, at).trim());
+      rest = rest.slice(at).trim();
+    }
+    if (rest) chunks.push(rest);
+  }
+  return chunks;
+}
+
 export const chatMessageSchema = z.object({
   role: z.enum(["user", "assistant"]),
   content: z.string().min(1).max(4000),
@@ -106,6 +148,7 @@ type Strings = {
   callActive: string;
   launcherTalk: string;
   tagline: string;
+  noVoice: string;
   talkCta: string;
   talkSub: string;
   stepListen: string;
@@ -136,6 +179,7 @@ export const STRINGS: Record<Lang, Strings> = {
     callActive: "VOICE LINK ACTIVE",
     launcherTalk: "TALK TO ME",
     tagline: "TALKING AI · ONLINE",
+    noVoice: "This device has no Arabic voice installed, so Arabic replies are shown as text only.",
     talkCta: "Tap to talk with me",
     talkSub: "I listen and answer out loud — EN / FR / AR",
     stepListen: "Listening",
@@ -164,6 +208,7 @@ export const STRINGS: Record<Lang, Strings> = {
     callActive: "LIAISON VOCALE ACTIVE",
     launcherTalk: "PARLEZ-MOI",
     tagline: "IA PARLANTE · EN LIGNE",
+    noVoice: "Cet appareil n'a pas de voix arabe installée : les réponses en arabe s'affichent en texte uniquement.",
     talkCta: "Appuyez pour me parler",
     talkSub: "J'écoute et je réponds à voix haute — EN / FR / AR",
     stepListen: "Écoute",
@@ -192,6 +237,7 @@ export const STRINGS: Record<Lang, Strings> = {
     callActive: "الاتصال الصوتي نشط",
     launcherTalk: "تحدث معي",
     tagline: "ذكاء يتكلم · متصل",
+    noVoice: "لا يوجد صوت عربي مثبت على هذا الجهاز، لذلك تظهر الردود العربية كنص فقط.",
     talkCta: "اضغط لتتحدث معي",
     talkSub: "أستمع وأجيب بصوت مسموع — EN / FR / AR",
     stepListen: "أستمع",
