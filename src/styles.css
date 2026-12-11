@@ -138,26 +138,13 @@
     0 24px 60px -20px color-mix(in oklab, var(--primary) 55%, transparent);
 }
 
-/* Popup shell: purple-to-lime gradient edge with a pop-in from the launcher corner. */
+/* Popup pop-in. */
 @utility nav-popup {
-  background-image: linear-gradient(140deg, var(--primary), color-mix(in oklab, var(--primary) 40%, transparent) 45%, var(--accent));
-  box-shadow:
-    0 30px 80px -20px color-mix(in oklab, var(--primary) 70%, transparent),
-    0 0 40px -18px var(--accent);
-  transform-origin: bottom right;
-  animation: nav-pop 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2);
-}
-
-@utility nav-hero {
-  background-image:
-    radial-gradient(120% 140% at 0% 0%, color-mix(in oklab, var(--primary) 60%, transparent), transparent 70%),
-    linear-gradient(color-mix(in oklab, var(--foreground) 5%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in oklab, var(--foreground) 5%, transparent) 1px, transparent 1px);
-  background-size: auto, 22px 22px, 22px 22px;
+  animation: nav-pop 0.22s cubic-bezier(0.2, 0.8, 0.3, 1);
 }
 
 @keyframes nav-pop {
-  from { opacity: 0; transform: translateY(16px) scale(0.9); }
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
@@ -210,7 +197,7 @@
 
 @keyframes nav-ring {
   0%, 100% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent) 60%, transparent); }
-  50% { transform: scale(1.1); opacity: 0.75; box-shadow: 0 0 18px 4px color-mix(in oklab, var(--accent) 50%, transparent); }
+  50% { transform: scale(1.06); opacity: 0.8; box-shadow: 0 0 10px 1px color-mix(in oklab, var(--accent) 25%, transparent); }
 }
 
 @keyframes nav-wave {

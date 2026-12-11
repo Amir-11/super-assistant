@@ -127,7 +127,7 @@ type Strings = {
 export const STRINGS: Record<Lang, Strings> = {
   en: {
     chips: [{ label: "Explore Modules" }, { label: "View Missions" }, { label: "Start a Project", start: true }, { label: "Pricing & Timeline" }],
-    welcome: "Comms online. I'm the UPGRADRRR Navigator, a talking AI — tap the mic above to speak with me, or type. Ask about our modules, our cleared missions, or start your project.",
+    welcome: "Comms online. I'm the UPGRADRRR Navigator, a talking AI — tap the talk button to speak with me, or just type. Ask about our modules, our cleared missions, or start your project.",
     placeholder: "Type your message…",
     thinking: "Navigator is thinking…",
     listening: "Listening…",
@@ -155,7 +155,7 @@ export const STRINGS: Record<Lang, Strings> = {
   },
   fr: {
     chips: [{ label: "Nos Modules" }, { label: "Nos Missions" }, { label: "Lancer un Projet", start: true }, { label: "Tarifs & Délais" }],
-    welcome: "Comms en ligne. Je suis le Navigator d'UPGRADRRR, une IA qui parle — appuyez sur le micro ci-dessus pour me parler, ou écrivez. Modules, missions, ou lancez votre projet.",
+    welcome: "Comms en ligne. Je suis le Navigator d'UPGRADRRR, une IA qui parle — appuyez sur le bouton vocal pour me parler, ou écrivez. Modules, missions, ou lancez votre projet.",
     placeholder: "Écrivez votre message…",
     thinking: "Le Navigator réfléchit…",
     listening: "Écoute en cours…",
@@ -183,7 +183,7 @@ export const STRINGS: Record<Lang, Strings> = {
   },
   ar: {
     chips: [{ label: "استكشف الخدمات" }, { label: "مشاريعنا السابقة" }, { label: "ابدأ مشروعك", start: true }, { label: "الأسعار والمدة" }],
-    welcome: "الاتصال جاهز. أنا Navigator من UPGRADRRR، ذكاء اصطناعي يتكلم — اضغط على الميكروفون في الأعلى لتتحدث معي أو اكتب. اسألني عن خدماتنا ومشاريعنا، أو ابدأ مشروعك.",
+    welcome: "الاتصال جاهز. أنا Navigator من UPGRADRRR، ذكاء اصطناعي يتكلم — اضغط على زر التحدث لتكلمني أو اكتب. اسألني عن خدماتنا ومشاريعنا، أو ابدأ مشروعك.",
     placeholder: "اكتب رسالتك…",
     thinking: "المساعد يفكر…",
     listening: "جارٍ الاستماع…",

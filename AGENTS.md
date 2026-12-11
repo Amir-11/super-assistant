@@ -37,3 +37,4 @@ use the editor.
 - Voice input/output uses browser speech APIs only, touched inside effects and event handlers. Why: zero cost and SSR-safe.
 - The site uses one dark palette defined on `:root` in `src/styles.css` (no light theme). Why: matches the UPGRADRRR brand.
 - Voice conversation mode is a loop in `NavigatorChat.tsx` (listen → send → speak → listen) driven by one effect on call/busy/speaking/listening state; it ends itself after `MAX_SILENT_ROUNDS` silent rounds. Why: hands-free talking without a paid voice model, and no endless mic loop.
+- The Navigator opens as a centered modal dialog (`role="dialog"`, backdrop and Escape close it) with a presence pane and a conversation pane; lime is reserved for the talk button and live status, other controls stay neutral. Why: the owner wants a big, restrained, premium popup.

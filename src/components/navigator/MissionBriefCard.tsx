@@ -30,7 +30,7 @@ export function MissionBriefCard({ lang, prefill, done, conversationId, getTrans
 
   if (done) {
     return (
-      <div role="status" className="rounded-lg border border-accent/60 bg-accent/10 px-3 py-2.5 font-mono text-[11px] font-semibold tracking-wider text-accent shadow-glow">
+      <div role="status" className="rounded-lg border border-accent/50 px-3 py-2.5 font-mono text-[11px] font-semibold tracking-wider text-accent">
         {s.done}
       </div>
     );
@@ -49,7 +49,7 @@ export function MissionBriefCard({ lang, prefill, done, conversationId, getTrans
   const label = "font-mono text-[10px] uppercase tracking-widest text-muted-foreground";
 
   return (
-    <form onSubmit={onSubmit} aria-label={s.formTitle} className="hud-panel flex w-full flex-col gap-3 rounded-xl p-3">
+    <form onSubmit={onSubmit} aria-label={s.formTitle} className="flex w-full flex-col gap-3 rounded-2xl border border-border-strong bg-card/60 p-4">
       <p className="font-mono text-[11px] font-semibold tracking-widest text-accent">▸ {s.formTitle}</p>
       <label className="flex flex-col gap-1">
         <span className={label}>{s.name}</span>
@@ -71,7 +71,7 @@ export function MissionBriefCard({ lang, prefill, done, conversationId, getTrans
                 aria-pressed={on}
                 onClick={() => toggle(m)}
                 className={`rounded-md border px-2 py-1 font-mono text-[10px] tracking-wider transition-colors ${
-                  on ? "border-accent bg-accent text-accent-foreground" : "border-border-strong text-muted-foreground hover:text-foreground"
+                  on ? "border-foreground bg-foreground text-background" : "border-border-strong text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {m}
@@ -85,7 +85,7 @@ export function MissionBriefCard({ lang, prefill, done, conversationId, getTrans
         <Textarea className={`${field} min-h-20`} value={brief} maxLength={2000} onChange={(e) => setBrief(e.target.value)} required />
       </label>
       {mutation.isError && <p role="alert" className="text-xs text-destructive">{s.formError}</p>}
-      <Button type="submit" disabled={!valid || mutation.isPending} className="bg-accent font-mono text-xs font-bold uppercase tracking-widest text-accent-foreground hover:bg-accent/90">
+      <Button type="submit" disabled={!valid || mutation.isPending} className="rounded-full bg-foreground font-mono text-xs font-bold uppercase tracking-widest text-background hover:bg-foreground/90">
         {mutation.isPending ? s.transmitting : s.transmit}
       </Button>
     </form>
