@@ -31,11 +31,13 @@ use the editor.
 
 ## Project rules
 
-- The Navigator chatbot lives in `src/components/navigator/` and is mounted once in `__root.tsx`; its shared constants, copy and zod schemas live in `src/lib/navigator/config.ts`. Why: one source for languages, chips and validation on client and server.
+- The Navigator chatbot lives in `src/components/navigator/` and is rendered as a page section (`#navigator`) by `src/routes/index.tsx`, never as a floating widget; its shared constants, copy and zod schemas live in `src/lib/navigator/config.ts`. Why: one source for languages, chips and validation on client and server.
 - AI replies stream from the server route `src/routes/api/chat-navigator.ts` as newline-delimited JSON events (`NavigatorEvent`); this stack has no edge functions. Why: the widget needs a raw streamed response.
 - Visitors are anonymous: `mission_leads` and `chat_messages` have no visitor policies and are written only through `src/lib/navigator/store.server.ts` after zod validation. Why: nobody outside the team may read leads or chats.
 - Voice input/output uses browser speech APIs only, touched inside effects and event handlers. Why: zero cost and SSR-safe.
 - The site uses one dark palette defined on `:root` in `src/styles.css` (no light theme). Why: matches the UPGRADRRR brand.
 - Voice conversation mode is a loop in `NavigatorChat.tsx` (listen → send → speak → listen) driven by one effect on call/busy/speaking/listening state; it ends itself after `MAX_SILENT_ROUNDS` silent rounds. Why: hands-free talking without a paid voice model, and no endless mic loop.
-- The Navigator opens as a centered modal dialog (`role="dialog"`, backdrop and Escape close it) with a presence pane and a conversation pane; lime is reserved for the talk button and live status, other controls stay neutral. Why: the owner wants a big, restrained, premium popup.
-- Fonts are loaded once in `__root.tsx` and named only through the `--font-sans`, `--font-display` and `--font-mono` tokens, each with an Arabic fallback family. Why: one place to change typography, and Arabic text never falls back to a system font.
+- The Navigator is a two-column section: an intro column (title, avatar, talk button, language radios) and one chat card; lime is reserved for the talk button and live status. Why: the owner wants it simple and at the level of the main site.
+- The visitor picks the reply language from `LANGS` in `config.ts`; nothing detects language from text, and the server prompt always names the selected language. Why: the owner removed auto-detection.
+- Palette, fonts and card shapes mirror the live upgradrrr site's tokens in `src/styles.css`. Why: the chat must look native when moved into that site.
+- Fonts are loaded once in `__root.tsx` and named only through the `--font-sans`, `--font-display` and `--font-mono` tokens. Why: one place to change typography.

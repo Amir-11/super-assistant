@@ -1,16 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { detectLang, isArabic, leadSchema, pickVoiceIndex, splitForSpeech, stripForSpeech, toSpeakable } from "@/lib/navigator/config";
+import { LANGS, chatRequestSchema, leadSchema, pickVoiceIndex, splitForSpeech, stripForSpeech, toSpeakable } from "@/lib/navigator/config";
 import { summarizeTranscript } from "@/lib/navigator/store.server";
 
-describe("navigator language detection", () => {
-  it("treats Arabic script as Arabic (drives right-to-left layout)", () => {
-    expect(isArabic("ابدأ مشروعك")).toBe(true);
-    expect(detectLang("مرحبا، أريد موقع")).toBe("ar");
-  });
-  it("recognises French and falls back to English", () => {
-    expect(detectLang("Bonjour, je voudrais lancer un projet")).toBe("fr");
-    expect(detectLang("Hello, I need a website")).toBe("en");
-    expect(isArabic("Hello")).toBe(false);
+describe("navigator languages", () => {
+  const request = { conversationId: "3b0e2c56-7d0f-4a55-9c53-0a2f4b6f9d11", messages: [{ role: "user", content: "Hi" }] };
+  it("offers French and English only, with no automatic detection", () => {
+    expect([...LANGS].sort()).toEqual(["en", "fr"]);
+    expect(chatRequestSchema.safeParse({ ...request, lang: "fr" }).success).toBe(true);
+    expect(chatRequestSchema.safeParse({ ...request, lang: "auto" }).success).toBe(false);
+    expect(chatRequestSchema.safeParse({ ...request, lang: "ar" }).success).toBe(false);
   });
 });
 
@@ -64,7 +62,7 @@ describe("voice choice", () => {
     expect(pickVoiceIndex(voices, "fr")).toBe(4);
   });
   it("reports when no voice speaks the language", () => {
-    expect(pickVoiceIndex(voices, "ar")).toBe(-1);
+    expect(pickVoiceIndex(voices.slice(0, 4), "fr")).toBe(-1);
   });
 });
 
@@ -72,14 +70,13 @@ describe("spoken text", () => {
   it("says the brand as a word in each language instead of spelling it", () => {
     expect(toSpeakable("Bienvenue chez UPGRADRRR !", "fr")).toBe("Bienvenue chez Eupgrédeur !");
     expect(toSpeakable("Welcome to UPGRADRRR.", "en")).toBe("Welcome to Upgrader.");
-    expect(toSpeakable("مرحبا بك في UPGRADRRR", "ar")).toBe("مرحبا بك في أبغريدر");
   });
   it("reads module codes and capitals as words", () => {
     expect(toSpeakable("**MOD-02 // WEBSITES** is ready", "en")).toBe("Module 2, Websites is ready");
-    expect(toSpeakable("MOD-01 // APPS", "ar")).toBe("الوحدة 1, التطبيقات");
+    expect(toSpeakable("MOD-01 // APPS", "fr")).toBe("Module 1, Apps");
   });
   it("splits long replies into short sentences", () => {
-    expect(splitForSpeech("First one. Second one! ثالثة؟")).toEqual(["First one.", "Second one!", "ثالثة؟"]);
+    expect(splitForSpeech("First one. Second one! Third?")).toEqual(["First one.", "Second one!", "Third?"]);
     expect(splitForSpeech("word ".repeat(100)).every((c) => c.length <= 180)).toBe(true);
   });
 });

@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from "react";
-import type { BriefPrefill, LangSetting, NavigatorEvent } from "@/lib/navigator/config";
+import type { BriefPrefill, Lang, NavigatorEvent } from "@/lib/navigator/config";
 
 export type ChatStatus = "ready" | "submitted" | "streaming" | "error";
 export type NavMessage = {
@@ -11,7 +11,7 @@ export type NavMessage = {
   failed?: boolean;
 };
 
-type SendOptions = { lang: LangSetting; forceForm?: boolean; fallbackText: string; onDone?: (m: NavMessage) => void };
+type SendOptions = { lang: Lang; forceForm?: boolean; fallbackText: string; onDone?: (m: NavMessage) => void };
 
 export function useNavigatorChat() {
   const [messages, setMessages] = useState<NavMessage[]>([]);

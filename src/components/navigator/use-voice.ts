@@ -27,8 +27,6 @@ function getRecognitionCtor(): RecognitionCtor | undefined {
 export function useSpeaker() {
   const [speakingId, setSpeakingId] = useState<string | null>(null);
   const [supported, setSupported] = useState(false);
-  // Set when a reply could not be spoken because the device has no voice for its language.
-  const [missingVoice, setMissingVoice] = useState<Lang | null>(null);
   const runRef = useRef(0);
 
   useEffect(() => {
@@ -53,12 +51,6 @@ export function useSpeaker() {
     const synth = window.speechSynthesis;
     const voices = synth.getVoices();
     const voice = voices[pickVoiceIndex(voices, lang)];
-    // Arabic read by a non-Arabic voice is silence or noise, so stay quiet and say why instead.
-    if (lang === "ar" && voices.length > 0 && !voice) {
-      setMissingVoice("ar");
-      return;
-    }
-    setMissingVoice(null);
     const run = ++runRef.current;
     synth.cancel();
     // Marked as speaking right away so a voice conversation never listens over its own reply.
@@ -70,7 +62,7 @@ export function useSpeaker() {
       const utterance = new SpeechSynthesisUtterance(chunk);
       utterance.lang = voice ? voice.lang : SPEECH_LOCALE[lang];
       if (voice) utterance.voice = voice;
-      utterance.rate = lang === "ar" ? 0.95 : 1.03;
+      utterance.rate = 1.03;
       utterance.pitch = 1.05;
       utterance.onerror = () => {
         if (runRef.current !== run) return;
@@ -82,7 +74,7 @@ export function useSpeaker() {
     });
   }, []);
 
-  return { speak, stop, speakingId, supported, missingVoice };
+  return { speak, stop, speakingId, supported };
 }
 
 /** Microphone dictation through the browser's speech recognition. */

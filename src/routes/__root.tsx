@@ -12,7 +12,6 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { NavigatorChat } from "../components/navigator/NavigatorChat";
 
 function NotFoundComponent() {
   return (
@@ -83,10 +82,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "UPGRADRRR AI // Navigator" },
-      { name: "description", content: "Talk to the UPGRADRRR AI Navigator in English, French or Arabic and start your project." },
+      { name: "description", content: "Talk to the UPGRADRRR AI Navigator in English or French and start your project." },
       { name: "author", content: "UPGRADRRR" },
       { property: "og:title", content: "UPGRADRRR AI // Navigator" },
-      { property: "og:description", content: "Talk to the UPGRADRRR AI Navigator in English, French or Arabic and start your project." },
+      { property: "og:description", content: "Talk to the UPGRADRRR AI Navigator in English or French and start your project." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -96,7 +95,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap",
       },
       {
         rel: "stylesheet",
@@ -132,7 +131,6 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
-      <NavigatorChat />
     </QueryClientProvider>
   );
 }

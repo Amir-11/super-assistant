@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { NavigatorChat } from "@/components/navigator/NavigatorChat";
 
 const TITLE = "UPGRADRRR — Level up your digital world";
 const DESCRIPTION =
-  "Four specialists creating ambitious apps, websites, brand identities and digital campaigns. Talk to our AI Navigator in English, French or Arabic.";
+  "Four specialists creating ambitious apps, websites, brand identities and digital campaigns. Talk to our AI Navigator in English or French.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -35,7 +36,7 @@ function Index() {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_45%_at_50%_30%,color-mix(in_oklab,var(--primary)_32%,transparent),transparent)]"
       />
       <div aria-hidden className="nav-floor pointer-events-none absolute inset-x-[-30%] top-[26rem] h-[26rem]" />
-      <div className="relative mx-auto flex min-h-screen max-w-7xl flex-col px-4 pb-32 pt-4 sm:px-8">
+      <div className="relative mx-auto flex max-w-7xl flex-col px-4 pt-4 sm:px-8">
         <header className="flex items-center justify-between gap-4 rounded-2xl border border-border bg-background/40 px-5 py-4 backdrop-blur-xl">
           <span className="font-display text-base font-black tracking-tight">
             UPGRADR<span className="text-accent">RR</span>
@@ -55,9 +56,15 @@ function Index() {
             <span className="text-outline">world</span>
           </h1>
           <p className="mt-8 max-w-xl text-base text-muted-foreground sm:text-lg">
-            Four specialists creating ambitious apps, websites, brand identities and digital campaigns. Open comms in the
-            corner to talk to our AI Navigator — in English, French or Arabic.
+            Four specialists creating ambitious apps, websites, brand identities and digital campaigns. Talk it through with our
+            AI Navigator — in English or French.
           </p>
+          <a
+            href="#navigator"
+            className="mt-8 rounded-2xl bg-brand px-8 py-4 font-display text-sm font-bold uppercase tracking-wider text-primary-foreground shadow-glow transition-transform hover:scale-[1.03]"
+          >
+            Talk to our AI ▶
+          </a>
         </section>
 
         <section aria-label="Modules" className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -81,6 +88,7 @@ function Index() {
           ))}
         </section>
       </div>
+      <NavigatorChat />
     </main>
   );
 }

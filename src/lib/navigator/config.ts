@@ -1,28 +1,13 @@
 // Client-safe constants and helpers shared by the Navigator widget and its server code.
 import { z } from "zod";
 
-export const LANG_SETTINGS = ["auto", "en", "fr", "ar"] as const;
-export type LangSetting = (typeof LANG_SETTINGS)[number];
-export type Lang = Exclude<LangSetting, "auto">;
+/** Languages the visitor can pick; there is no automatic detection. */
+export const LANGS = ["en", "fr"] as const;
+export type Lang = (typeof LANGS)[number];
 
 export const MODULES = ["MOD-01 // APPS", "MOD-02 // WEBSITES", "MOD-03 // GRAPHIC DESIGN", "MOD-04 // DIGITAL MARKETING"] as const;
 
-export const SPEECH_LOCALE: Record<Lang, string> = { en: "en-US", fr: "fr-FR", ar: "ar-SA" };
-
-const ARABIC = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
-const FRENCH_WORDS =
-  /(^|[^\p{L}])(bonjour|salut|merci|je|j'ai|nous|vous|notre|votre|vos|nos|est|avec|pour|une|des|les|quel|quelle|quels|projet|tarifs?|délais?|lancer|besoin|voudrais|comment|combien|pouvez|s'il)([^\p{L}]|$)/iu;
-
-export function isArabic(text: string): boolean {
-  return ARABIC.test(text);
-}
-
-/** Best guess of the language a piece of text is written in. */
-export function detectLang(text: string): Lang {
-  if (isArabic(text)) return "ar";
-  if (/[éèêàùçôîûœ]/i.test(text) || FRENCH_WORDS.test(text)) return "fr";
-  return "en";
-}
+export const SPEECH_LOCALE: Record<Lang, string> = { en: "en-US", fr: "fr-FR" };
 
 export type VoiceInfo = { name: string; lang: string; localService: boolean };
 
@@ -65,14 +50,6 @@ export function stripForSpeech(text: string): string {
     .trim();
 }
 
-const AR_SPOKEN: [RegExp, string][] = [
-  [/GRAPHIC DESIGN/gi, "التصميم الجرافيكي"],
-  [/DIGITAL MARKETING/gi, "التسويق الرقمي"],
-  [/WEBSITES/gi, "المواقع"],
-  [/APPS/g, "التطبيقات"],
-  [/Navigator/gi, "نافيغيتور"],
-];
-
 /**
  * Text as it should be read aloud in a language: markdown removed, the brand name written the way
  * it is pronounced (voices otherwise spell UPGRADRRR letter by letter), module codes expanded and
@@ -80,19 +57,16 @@ const AR_SPOKEN: [RegExp, string][] = [
  */
 export function toSpeakable(text: string, lang: Lang): string {
   let out = stripForSpeech(text);
-  const brand = { en: "Upgrader", fr: "Eupgrédeur", ar: "أبغريدر" }[lang];
+  const brand = { en: "Upgrader", fr: "Eupgrédeur" }[lang];
   out = out.replace(/upgradr+/gi, brand);
-  out = out.replace(/MOD-0*(\d+)/gi, lang === "ar" ? "الوحدة $1" : "Module $1");
-  if (lang === "ar") {
-    for (const [pattern, spoken] of AR_SPOKEN) out = out.replace(pattern, spoken);
-  }
+  out = out.replace(/MOD-0*(\d+)/gi, "Module $1");
   out = out.replace(/\b[A-ZÀ-Ý]{3,}\b/g, (w) => w.charAt(0) + w.slice(1).toLowerCase());
   return out.replace(/\s+,/g, ",").replace(/(,\s*){2,}/g, ", ").replace(/\s+/g, " ").trim();
 }
 
 /** Splits speech into short sentences: browsers cut off or stall on one long utterance. */
 export function splitForSpeech(text: string, max = 180): string[] {
-  const sentences = text.match(/[^.!?؟۔\n]+[.!?؟۔]*/g) ?? [];
+  const sentences = text.match(/[^.!?\n]+[.!?]*/g) ?? [];
   const chunks: string[] = [];
   for (const raw of sentences) {
     let rest = raw.trim();
@@ -114,7 +88,7 @@ export const chatMessageSchema = z.object({
 
 export const chatRequestSchema = z.object({
   conversationId: z.string().uuid(),
-  lang: z.enum(LANG_SETTINGS),
+  lang: z.enum(LANGS),
   messages: z.array(chatMessageSchema).min(1).max(60),
 });
 
@@ -123,7 +97,7 @@ export const leadSchema = z.object({
   contact: z.string().trim().min(3).max(200),
   modules: z.array(z.enum(MODULES)).min(1).max(MODULES.length),
   brief: z.string().trim().min(5).max(2000),
-  language: z.enum(["en", "fr", "ar"]),
+  language: z.enum(LANGS),
   conversationId: z.string().uuid(),
   transcript: z.array(chatMessageSchema).max(60),
 });
@@ -143,12 +117,10 @@ type Strings = {
   placeholder: string;
   thinking: string;
   listening: string;
-  callStart: string;
   callEnd: string;
-  callActive: string;
-  launcherTalk: string;
   tagline: string;
-  noVoice: string;
+  titleA: string;
+  titleB: string;
   talkCta: string;
   talkSub: string;
   stepListen: string;
@@ -174,14 +146,12 @@ export const STRINGS: Record<Lang, Strings> = {
     placeholder: "Type your message…",
     thinking: "Navigator is thinking…",
     listening: "Listening…",
-    callStart: "Start voice conversation",
-    callEnd: "End voice conversation",
-    callActive: "VOICE LINK ACTIVE",
-    launcherTalk: "TALK TO ME",
-    tagline: "TALKING AI · ONLINE",
-    noVoice: "This device has no Arabic voice installed, so Arabic replies are shown as text only.",
-    talkCta: "Tap to talk with me",
-    talkSub: "I listen and answer out loud — EN / FR / AR",
+    callEnd: "End call",
+    tagline: "Talking AI · Online",
+    titleA: "Talk to",
+    titleB: "our AI",
+    talkCta: "Tap to talk",
+    talkSub: "Ask about our modules and missions, or start your project. I listen and answer out loud, in English or French.",
     stepListen: "Listening",
     stepThink: "Thinking",
     stepSpeak: "Speaking",
@@ -203,14 +173,12 @@ export const STRINGS: Record<Lang, Strings> = {
     placeholder: "Écrivez votre message…",
     thinking: "Le Navigator réfléchit…",
     listening: "Écoute en cours…",
-    callStart: "Démarrer la conversation vocale",
-    callEnd: "Terminer la conversation vocale",
-    callActive: "LIAISON VOCALE ACTIVE",
-    launcherTalk: "PARLEZ-MOI",
-    tagline: "IA PARLANTE · EN LIGNE",
-    noVoice: "Cet appareil n'a pas de voix arabe installée : les réponses en arabe s'affichent en texte uniquement.",
-    talkCta: "Appuyez pour me parler",
-    talkSub: "J'écoute et je réponds à voix haute — EN / FR / AR",
+    callEnd: "Raccrocher",
+    tagline: "IA parlante · En ligne",
+    titleA: "Parlez à",
+    titleB: "notre IA",
+    talkCta: "Parler",
+    talkSub: "Posez vos questions sur nos modules et missions, ou lancez votre projet. J'écoute et je réponds à voix haute, en français ou en anglais.",
     stepListen: "Écoute",
     stepThink: "Réflexion",
     stepSpeak: "Parole",
@@ -225,34 +193,5 @@ export const STRINGS: Record<Lang, Strings> = {
     done: "✓ MISSION TRANSMISE — RÉPONSE SOUS 24H",
     formError: "Échec de la transmission. Vérifiez les champs et réessayez.",
     chatError: "Signal perdu. Réessayez dans un instant.",
-  },
-  ar: {
-    chips: [{ label: "استكشف الخدمات" }, { label: "مشاريعنا السابقة" }, { label: "ابدأ مشروعك", start: true }, { label: "الأسعار والمدة" }],
-    welcome: "الاتصال جاهز. أنا Navigator من UPGRADRRR، ذكاء اصطناعي يتكلم — اضغط على زر التحدث لتكلمني أو اكتب. اسألني عن خدماتنا ومشاريعنا، أو ابدأ مشروعك.",
-    placeholder: "اكتب رسالتك…",
-    thinking: "المساعد يفكر…",
-    listening: "جارٍ الاستماع…",
-    callStart: "ابدأ محادثة صوتية",
-    callEnd: "إنهاء المحادثة الصوتية",
-    callActive: "الاتصال الصوتي نشط",
-    launcherTalk: "تحدث معي",
-    tagline: "ذكاء يتكلم · متصل",
-    noVoice: "لا يوجد صوت عربي مثبت على هذا الجهاز، لذلك تظهر الردود العربية كنص فقط.",
-    talkCta: "اضغط لتتحدث معي",
-    talkSub: "أستمع وأجيب بصوت مسموع — EN / FR / AR",
-    stepListen: "أستمع",
-    stepThink: "أفكر",
-    stepSpeak: "أتكلم",
-    formIntro: "تم تسجيل المهمة. املأ ملخص مشروعك في الأسفل وسنتكفل بالباقي.",
-    formTitle: "إرسال ملخص المهمة",
-    name: "الاسم",
-    contact: "البريد الإلكتروني أو واتساب",
-    modules: "الخدمات المطلوبة",
-    brief: "ملخص المشروع",
-    transmit: "إرسال الملخص",
-    transmitting: "جارٍ الإرسال…",
-    done: "✓ تم إرسال المهمة — نرد خلال 24 ساعة",
-    formError: "فشل الإرسال. تحقق من الحقول وحاول مجدداً.",
-    chatError: "انقطع الاتصال. حاول مجدداً بعد لحظة.",
   },
 };
