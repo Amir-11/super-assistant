@@ -251,6 +251,36 @@
   50% { transform: scaleY(1); }
 }
 
+/* Voice meter bar: --amp sets how tall it swings. */
+@utility nav-eq {
+  animation: nav-eq 0.7s ease-in-out infinite;
+}
+
+@keyframes nav-eq {
+  0%, 100% { transform: scaleY(0.15); }
+  50% { transform: scaleY(var(--amp, 1)); }
+}
+
+/* Typing dots. */
+@utility nav-dot {
+  animation: nav-dot 1.1s ease-in-out infinite;
+}
+
+@keyframes nav-dot {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+
+/* A message or panel easing in. */
+@utility nav-msg {
+  animation: nav-msg 0.28s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+@keyframes nav-msg {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .nav-popup, .nav-orbit, .nav-orbit-rev, .nav-seg, .nav-ring, .nav-wave, .nav-breathe, .nav-float, .nav-talk, .nav-ripple { animation: none; }
+  .nav-eq, .nav-dot, .nav-msg, .nav-popup, .nav-orbit, .nav-orbit-rev, .nav-seg, .nav-ring, .nav-wave, .nav-breathe, .nav-float, .nav-talk, .nav-ripple { animation: none; }
 }

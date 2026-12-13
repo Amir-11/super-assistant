@@ -126,6 +126,10 @@ type Strings = {
   stepListen: string;
   stepThink: string;
   stepSpeak: string;
+  hintListen: string;
+  interrupt: string;
+  you: string;
+  hear: string;
   formIntro: string;
   formTitle: string;
   name: string;
@@ -155,6 +159,10 @@ export const STRINGS: Record<Lang, Strings> = {
     stepListen: "Listening",
     stepThink: "Thinking",
     stepSpeak: "Speaking",
+    hintListen: "Go ahead, I'm listening…",
+    interrupt: "Interrupt",
+    you: "You",
+    hear: "Hear it",
     formIntro: "Mission logged. Fill in your brief below and we'll take it from there.",
     formTitle: "TRANSMIT MISSION BRIEF",
     name: "Name",
@@ -182,6 +190,10 @@ export const STRINGS: Record<Lang, Strings> = {
     stepListen: "Écoute",
     stepThink: "Réflexion",
     stepSpeak: "Parole",
+    hintListen: "Allez-y, je vous écoute…",
+    interrupt: "Interrompre",
+    you: "Vous",
+    hear: "Écouter",
     formIntro: "Mission enregistrée. Remplissez votre brief ci-dessous et on s'occupe du reste.",
     formTitle: "TRANSMETTRE LE BRIEF",
     name: "Nom",

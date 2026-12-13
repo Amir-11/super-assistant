@@ -37,7 +37,7 @@ use the editor.
 - Voice input/output uses browser speech APIs only, touched inside effects and event handlers. Why: zero cost and SSR-safe.
 - The site uses one dark palette defined on `:root` in `src/styles.css` (no light theme). Why: matches the UPGRADRRR brand.
 - Voice conversation mode is a loop in `NavigatorChat.tsx` (listen → send → speak → listen) driven by one effect on call/busy/speaking/listening state; it ends itself after `MAX_SILENT_ROUNDS` silent rounds. Why: hands-free talking without a paid voice model, and no endless mic loop.
-- The Navigator is a two-column section: an intro column (title, avatar, talk button, language radios) and one chat card; lime is reserved for the talk button and live status. Why: the owner wants it simple and at the level of the main site.
+- The Navigator is a two-column section: an intro column (title, talk button) and one chat card whose header holds the avatar, live status and language radios; a voice call replaces the card body with a call stage (avatar, steps, captions, interrupt and end). Lime is reserved for talk buttons and live status. Why: the owner wants it simple, at the level of the main site, and obviously a talking AI.
 - The visitor picks the reply language from `LANGS` in `config.ts`; nothing detects language from text, and the server prompt always names the selected language. Why: the owner removed auto-detection.
 - Palette, fonts and card shapes mirror the live upgradrrr site's tokens in `src/styles.css`. Why: the chat must look native when moved into that site.
 - Fonts are loaded once in `__root.tsx` and named only through the `--font-sans`, `--font-display` and `--font-mono` tokens. Why: one place to change typography.
