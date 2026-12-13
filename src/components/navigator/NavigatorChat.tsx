@@ -153,7 +153,7 @@ export function NavigatorChat() {
 
   // What the call stage shows as live captions: the visitor's words, then the reply.
   const last = chat.messages[chat.messages.length - 1];
-  const lastUser = chat.messages.findLast((m) => m.role === "user");
+  const lastUser = chat.messages.filter((m) => m.role === "user").pop();
   const botLine = last?.role === "assistant" ? stripForSpeech(last.text) : "";
   const caption =
     phase === "listen"
