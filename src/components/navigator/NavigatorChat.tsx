@@ -300,7 +300,7 @@ export function NavigatorChat() {
               <ConversationContent className="min-h-full gap-5 p-4 md:p-6">
                 {empty ? (
                   <div className="nav-msg my-auto flex flex-col items-center gap-5 py-4 text-center">
-                    <div className="p-6">
+                    <div className="p-3 sm:p-6 [@media(max-height:720px)]:hidden">
                       <Avatar size="size-20 sm:size-24" phase={speaking ? "speak" : undefined} orbit />
                     </div>
                     <div className="max-w-md text-[15px] leading-[1.65] text-muted-foreground">
@@ -309,7 +309,7 @@ export function NavigatorChat() {
                     {speaker.supported && (
                       <SpeakButton label={s.hear} speaking={speaker.speakingId === welcome.id} onSpeak={() => speaker.speak(welcome.id, welcome.text, lang)} onStop={speaker.stop} />
                     )}
-                    <div className="grid w-full max-w-lg grid-cols-1 gap-2 sm:grid-cols-2">
+                    <div className="grid w-full max-w-lg grid-cols-2 gap-2">
                       {s.chips.map((chip, i) => {
                         const Icon = CHIP_ICONS[i] ?? LayersIcon;
                         return (
@@ -317,13 +317,13 @@ export function NavigatorChat() {
                             key={chip.label}
                             type="button"
                             onClick={() => send(chip.label, chip.start === true)}
-                            className="group/chip grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border border-border bg-background/40 p-3 text-left transition-colors hover:border-border-strong hover:bg-secondary/60"
+                            className="group/chip flex min-w-0 items-center justify-center gap-3 rounded-2xl border border-border bg-background/40 px-2.5 py-3 sm:grid sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:p-3 sm:text-left transition-colors hover:border-border-strong hover:bg-secondary/60"
                           >
-                            <span className="flex size-9 items-center justify-center rounded-xl bg-secondary text-foreground">
+                            <span className="hidden size-9 items-center justify-center rounded-xl bg-secondary text-foreground sm:flex">
                               <Icon className="size-4" />
                             </span>
-                            <span className="truncate text-sm font-medium">{chip.label}</span>
-                            <ArrowUpRightIcon className="size-4 text-muted-foreground transition-colors group-hover/chip:text-accent" />
+                            <span className="truncate text-[13px] font-medium sm:text-sm">{chip.label}</span>
+                            <ArrowUpRightIcon className="hidden size-4 text-muted-foreground sm:block transition-colors group-hover/chip:text-accent" />
                           </button>
                         );
                       })}
