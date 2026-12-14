@@ -146,7 +146,7 @@ type Strings = {
 export const STRINGS: Record<Lang, Strings> = {
   en: {
     chips: [{ label: "Explore Modules" }, { label: "View Missions" }, { label: "Start a Project", start: true }, { label: "Pricing & Timeline" }],
-    welcome: "Comms online. I'm the UPGRADRRR Navigator, a talking AI — tap the talk button to speak with me, or just type. Ask about our modules, our cleared missions, or start your project.",
+    welcome: "Comms online. I'm the UPGRADRRR Navigator, a talking AI — slide the talk button to speak with me, or just type. Ask about our modules, our cleared missions, or start your project.",
     placeholder: "Type your message…",
     thinking: "Navigator is thinking…",
     listening: "Listening…",
@@ -154,7 +154,7 @@ export const STRINGS: Record<Lang, Strings> = {
     tagline: "Talking AI · Online",
     titleA: "Talk to",
     titleB: "our AI",
-    talkCta: "Tap to talk",
+    talkCta: "Slide to talk",
     talkSub: "Ask about our modules and missions, or start your project. I listen and answer out loud, in English or French.",
     stepListen: "Listening",
     stepThink: "Thinking",
@@ -177,7 +177,7 @@ export const STRINGS: Record<Lang, Strings> = {
   },
   fr: {
     chips: [{ label: "Nos Modules" }, { label: "Nos Missions" }, { label: "Lancer un Projet", start: true }, { label: "Tarifs & Délais" }],
-    welcome: "Comms en ligne. Je suis le Navigator d'UPGRADRRR, une IA qui parle — appuyez sur le bouton vocal pour me parler, ou écrivez. Modules, missions, ou lancez votre projet.",
+    welcome: "Comms en ligne. Je suis le Navigator d'UPGRADRRR, une IA qui parle — glissez le bouton vocal pour me parler, ou écrivez. Modules, missions, ou lancez votre projet.",
     placeholder: "Écrivez votre message…",
     thinking: "Le Navigator réfléchit…",
     listening: "Écoute en cours…",
@@ -185,7 +185,7 @@ export const STRINGS: Record<Lang, Strings> = {
     tagline: "IA parlante · En ligne",
     titleA: "Parlez à",
     titleB: "notre IA",
-    talkCta: "Parler",
+    talkCta: "Glissez pour parler",
     talkSub: "Posez vos questions sur nos modules et missions, ou lancez votre projet. J'écoute et je réponds à voix haute, en français ou en anglais.",
     stepListen: "Écoute",
     stepThink: "Réflexion",

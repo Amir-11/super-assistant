@@ -284,3 +284,13 @@
 @media (prefers-reduced-motion: reduce) {
   .nav-eq, .nav-dot, .nav-msg, .nav-popup, .nav-orbit, .nav-orbit-rev, .nav-seg, .nav-ring, .nav-wave, .nav-breathe, .nav-float, .nav-talk, .nav-ripple { animation: none; }
 }
+
+@utility nav-slide-hint {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: nav-slide-hint 1.4s ease-in-out infinite;
+  }
+}
+@keyframes nav-slide-hint {
+  0%, 100% { transform: translateX(-3px); opacity: 0.5; }
+  50% { transform: translateX(4px); opacity: 1; }
+}

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { ArrowUpRightIcon, ClockIcon, HandIcon, LayersIcon, MicIcon, PhoneOffIcon, RocketIcon, SquareIcon, TrophyIcon, Volume2Icon } from "lucide-react";
+import { ArrowUpRightIcon, ChevronsRightIcon, ClockIcon, HandIcon, LayersIcon, MicIcon, PhoneOffIcon, RocketIcon, SquareIcon, TrophyIcon, Volume2Icon } from "lucide-react";
 import avatar from "@/assets/navigator-cat.jpg.asset.json";
 import { Conversation, ConversationContent, ConversationScrollButton } from "@/components/ai-elements/conversation";
 import { Message, MessageContent, MessageResponse } from "@/components/ai-elements/message";
@@ -66,6 +66,67 @@ function SpeakButton({ speaking, label, onSpeak, onStop }: { speaking: boolean; 
       {speaking ? <SquareIcon className="size-3" /> : <Volume2Icon className="size-3.5" />}
       {speaking ? <Waveform active /> : label}
     </button>
+  );
+}
+
+/** Starts a call when the lime handle is dragged to the end of the track (Enter or Space for keyboards). */
+function SlideToTalk({ label, ariaLabel, onDone }: { label: string; ariaLabel: string; onDone: () => void }) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ offset: number; max: number; x: number } | null>(null);
+  const [x, setX] = useState(0);
+  const [max, setMax] = useState(1);
+  const [dragging, setDragging] = useState(false);
+  const end = () => {
+    const d = drag.current;
+    if (!d) return;
+    drag.current = null;
+    setDragging(false);
+    setX(0);
+    if (d.x >= d.max * 0.85) onDone();
+  };
+  return (
+    <div ref={trackRef} className="relative h-14 select-none overflow-hidden rounded-2xl border border-accent/40 bg-accent/10 p-1">
+      <span aria-hidden className="absolute inset-y-0 left-0 bg-accent/25" style={{ width: x + 32 }} />
+      <span
+        aria-hidden
+        className="absolute inset-0 flex items-center justify-center gap-2 pl-12 font-display text-xs font-bold uppercase tracking-wider text-accent"
+        style={{ opacity: 1 - Math.min(1, (x / max) * 1.4) }}
+      >
+        <span className="truncate">{label}</span>
+        <ChevronsRightIcon className="nav-slide-hint size-4 shrink-0" />
+      </span>
+      <button
+        type="button"
+        aria-label={ariaLabel}
+        onPointerDown={(e) => {
+          const track = trackRef.current;
+          if (!track) return;
+          e.currentTarget.setPointerCapture(e.pointerId);
+          const limit = Math.max(1, track.clientWidth - e.currentTarget.offsetWidth - 8);
+          drag.current = { offset: e.clientX, max: limit, x: 0 };
+          setMax(limit);
+          setDragging(true);
+        }}
+        onPointerMove={(e) => {
+          const d = drag.current;
+          if (!d) return;
+          d.x = Math.min(d.max, Math.max(0, e.clientX - d.offset));
+          setX(d.x);
+        }}
+        onPointerUp={end}
+        onPointerCancel={end}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            onDone();
+          }
+        }}
+        className={`relative flex h-full w-14 cursor-grab touch-none items-center justify-center rounded-xl bg-accent text-accent-foreground active:cursor-grabbing ${dragging ? "" : "transition-transform duration-300"}`}
+        style={{ transform: `translateX(${x}px)` }}
+      >
+        <MicIcon className="size-5" />
+      </button>
+    </div>
   );
 }
 
@@ -179,17 +240,19 @@ export function NavigatorChat() {
         <p className="max-w-md text-base text-muted-foreground sm:text-lg">{s.talkSub}</p>
         {voiceReady && (
           <div className="flex w-full max-w-sm flex-col gap-3">
-            <button
-              type="button"
-              aria-label={talkLabel}
-              onClick={toggleCall}
-              className={`flex h-14 items-center justify-center gap-2.5 rounded-2xl px-6 font-display text-xs font-bold uppercase tracking-wider transition-transform hover:scale-[1.02] ${
-                call ? "border border-border-strong bg-background/40 text-foreground backdrop-blur" : "bg-accent text-accent-foreground"
-              }`}
-            >
-              {call ? <PhoneOffIcon className="size-4 shrink-0" /> : <MicIcon className="size-4 shrink-0" />}
-              <span className="truncate">{call ? s.callEnd : s.talkCta}</span>
-            </button>
+            {call ? (
+              <button
+                type="button"
+                aria-label={talkLabel}
+                onClick={toggleCall}
+                className="flex h-14 items-center justify-center gap-2.5 rounded-2xl border border-border-strong bg-background/40 px-6 font-display text-xs font-bold uppercase tracking-wider text-foreground backdrop-blur transition-transform hover:scale-[1.02]"
+              >
+                <PhoneOffIcon className="size-4 shrink-0" />
+                <span className="truncate">{s.callEnd}</span>
+              </button>
+            ) : (
+              <SlideToTalk label={s.talkCta} ariaLabel={talkLabel} onDone={toggleCall} />
+            )}
             <p className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
               {steps.map((step) => step.label).join("  →  ")}
             </p>
@@ -224,17 +287,6 @@ export function NavigatorChat() {
                 </button>
               ))}
             </div>
-            {voiceReady && !call && (
-              <button
-                type="button"
-                aria-label={talkLabel}
-                onClick={toggleCall}
-                className="flex h-9 items-center gap-2 rounded-xl border border-accent/40 px-2.5 font-mono text-[11px] font-semibold uppercase tracking-widest text-accent transition-colors hover:bg-accent/10 sm:px-3"
-              >
-                <MicIcon className="size-4 shrink-0" />
-                <span className="hidden sm:inline">{s.talkCta}</span>
-              </button>
-            )}
           </div>
         </header>
 
