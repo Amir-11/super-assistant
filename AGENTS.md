@@ -31,7 +31,7 @@ use the editor.
 
 ## Project rules
 
-- The Navigator chatbot lives in `src/components/navigator/` and is rendered as a page section (`#navigator`) by `src/routes/index.tsx`, never as a floating widget; its shared constants, copy and zod schemas live in `src/lib/navigator/config.ts`. Why: one source for languages, chips and validation on client and server.
+- The Navigator chatbot lives in `src/components/navigator/` and is the only content of the page: `src/routes/index.tsx` renders just that section (`#navigator`, holding the page `h1`), never a floating widget and no other sections; its shared constants, copy and zod schemas live in `src/lib/navigator/config.ts`. Why: one source for languages, chips and validation on client and server.
 - AI replies stream from the server route `src/routes/api/chat-navigator.ts` as newline-delimited JSON events (`NavigatorEvent`); this stack has no edge functions. Why: the widget needs a raw streamed response.
 - Visitors are anonymous: `mission_leads` and `chat_messages` have no visitor policies and are written only through `src/lib/navigator/store.server.ts` after zod validation. Why: nobody outside the team may read leads or chats.
 - Voice input/output uses browser speech APIs only, touched inside effects and event handlers. Why: zero cost and SSR-safe.

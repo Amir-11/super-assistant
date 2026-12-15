@@ -234,9 +234,9 @@ export function NavigatorChat() {
     >
       <div className="flex flex-col items-start gap-6">
         <p className={`${PILL} px-4 py-1.5 font-mono text-[11px] uppercase tracking-widest text-accent`}>● {s.tagline}</p>
-        <h2 className="font-display text-4xl font-black uppercase leading-[0.92] tracking-tighter sm:text-6xl">
+        <h1 className="font-display text-4xl font-black uppercase leading-[0.92] tracking-tighter sm:text-6xl">
           {s.titleA} <span className="bg-brand bg-clip-text text-transparent">{s.titleB}</span>
-        </h2>
+        </h1>
         <p className="max-w-md text-base text-muted-foreground sm:text-lg">{s.talkSub}</p>
         {voiceReady && (
           <div className="flex w-full max-w-sm flex-col gap-3">
